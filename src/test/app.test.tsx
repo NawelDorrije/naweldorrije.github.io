@@ -73,7 +73,8 @@ describe('portfolio', () => {
     const user = userEvent.setup();
     renderApp();
     await user.click(screen.getByRole('button', { name: /View case study — CI\/CD Pipeline/ }));
-    expect(await screen.findByRole('heading', { level: 2, name: 'CI/CD Pipeline with Jenkins & Docker' })).toBeInTheDocument();
+    const title = await screen.findByRole('heading', { level: 2, name: 'CI/CD Pipeline with Jenkins & Docker' });
+    expect(title).toHaveFocus();
     expect(location.hash).toBe('#case-jenkins-cicd');
     expect(screen.getByRole('link', { name: /View on GitHub/ })).toHaveAttribute('href', 'https://github.com/NawelDorrije/DevOps-AppGestionDesProjets');
     await user.click(screen.getByRole('button', { name: 'Close' }));

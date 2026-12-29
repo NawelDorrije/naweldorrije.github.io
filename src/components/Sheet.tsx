@@ -22,11 +22,18 @@ export function Sheet({ open, onClose, labelledBy, closeLabel, header, children,
     if (open && !d.open) {
       if (typeof d.showModal === 'function') d.showModal();
       else d.setAttribute('open', '');
+      // Start on the title (not the first link): screen readers announce it and
+      // the next Tab reaches the dialog's controls in order.
+      const title = d.querySelector<HTMLElement>(`[id="${labelledBy}"]`);
+      if (title) {
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+      }
     } else if (!open && d.open) {
       if (typeof d.close === 'function') d.close();
       else d.removeAttribute('open');
     }
-  }, [open]);
+  }, [open, labelledBy]);
 
   // Keep the page behind still while the dialog is open (no layout shift from the scrollbar).
   useEffect(() => {
@@ -53,7 +60,7 @@ export function Sheet({ open, onClose, labelledBy, closeLabel, header, children,
         <div className="sheet-scroll">
           <div className="sheet-head">
             <div>{header}</div>
-            <button type="button" className="icon-btn" onClick={onClose} aria-label={closeLabel} autoFocus>
+            <button type="button" className="icon-btn" onClick={onClose} aria-label={closeLabel}>
               <X size={20} aria-hidden="true" />
             </button>
           </div>
