@@ -1,0 +1,91 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../App';
+import { I18nProvider } from '../i18n/I18nProvider';
+import { projects } from '../content/projects';
+
+function renderApp() {
+  return render(
+    <I18nProvider>
+      <App />
+    </I18nProvider>,
+  );
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+  history.replaceState(null, '', '/');
+});
+
+describe('portfolio', () => {
+  it('renders the hero in English by default, with the three calls to action', () => {
+    renderApp();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Nawel');
+    expect(screen.getByText('Cloud & DevOps Engineering Student')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore My Projects/ })).toHaveAttribute('href', '#projects');
+    expect(screen.getAllByRole('link', { name: /Download CV/ })[0]).toHaveAttribute('href', '/cv/Nawel-Dorrije-CV.pdf');
+    expect(screen.getByRole('link', { name: /Contact Me/ })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('img', { name: /Portrait of Nawel Dorrije/ })).toBeInTheDocument();
+  });
+
+  it('switches to French and remembers the choice', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: 'FR' }));
+    expect(screen.getByText('Élève ingénieure Cloud & DevOps')).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('fr');
+    expect(localStorage.getItem('nd-lang')).toBe('fr');
+  });
+
+  it('uses the light theme by default and toggles to dark', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    expect(document.documentElement.dataset.theme).toBe('light');
+    await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('nd-theme')).toBe('dark');
+  });
+
+  it('filters projects by category', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const section = document.getElementById('projects')!;
+    const filters = within(section).getByRole('group', { name: 'Filter projects' });
+    await user.click(within(filters).getByRole('button', { name: 'Full Stack' }));
+    const cards = within(section).getAllByRole('heading', { level: 3 });
+    const expected = projects.filter((p) => p.categories.includes('fullstack')).length;
+    expect(cards).toHaveLength(expected);
+    await user.click(within(filters).getByRole('button', { name: 'Infrastructure as Code' }));
+    expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(projects.filter((p) => p.categories.includes('iac')).length);
+  });
+
+  it('opens a case study as a deep-linkable dialog', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: /View case study — CI\/CD Pipeline/ }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'CI/CD Pipeline with Jenkins & Docker' })).toBeInTheDocument();
+    expect(location.hash).toBe('#case-jenkins-cicd');
+    expect(screen.getByRole('link', { name: /View on GitHub/ })).toHaveAttribute('href', 'https://github.com/NawelDorrije/DevOps-AppGestionDesProjets');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(location.hash).toBe('#projects');
+  });
+
+  it('shows skill usages that open the matching case study', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(within(screen.getByRole('group', { name: 'Skill domains' })).getByRole('button', { name: 'Infrastructure as Code' }));
+    const panel = document.getElementById('skill-panel')!;
+    expect(within(panel).getByText('Terraform')).toBeInTheDocument();
+    await user.click(within(panel).getAllByRole('button', { name: 'Private Cloud Automation & High Availability' })[0]!);
+    expect(await screen.findByRole('heading', { level: 2, name: 'Private Cloud Automation & High Availability' })).toBeInTheDocument();
+  });
+
+  it('lists certifications with verification links', () => {
+    renderApp();
+    const links = screen.getAllByRole('link', { name: /Verify Credential/ });
+    expect(links.length).toBeGreaterThanOrEqual(5);
+    links.forEach((a) => expect(a).toHaveAttribute('target', '_blank'));
+  });
+});
