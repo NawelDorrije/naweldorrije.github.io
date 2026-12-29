@@ -3,6 +3,7 @@ node_modules/
 dist/
 coverage/
 *.log
+*.tsbuildinfo
 
 # private source material — never commit (original CV with phone number, raw photo, presentations)
 resources/
