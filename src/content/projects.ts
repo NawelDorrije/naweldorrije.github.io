@@ -25,6 +25,9 @@ export type Project = {
   title: L;
   subtitle: L;
   period: L;
+  /** Real dates (YYYY-MM) used to sort projects from most recent to oldest. */
+  start: string;
+  end: string;
   summary: L;
   context: L;
   solution: LList;
@@ -48,7 +51,7 @@ export type Project = {
 // facts you can back up — the content tests reject IP addresses.
 // ─────────────────────────────────────────────────────────────
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   {
     id: 'private-cloud-ha',
     featured: true,
@@ -56,6 +59,8 @@ export const projects: Project[] = [
     title: { en: 'Private Cloud Automation & High Availability', fr: 'Automatisation et haute disponibilité d’un cloud privé' },
     subtitle: { en: 'Engineering Internship — RIF Tunisia', fr: 'Stage ingénieur — RIF Tunisie' },
     period: { en: 'Jul – Aug 2026 · Remote', fr: 'Juil. – août 2026 · À distance' },
+    start: '2026-07',
+    end: '2026-08',
     summary: {
       en: 'Automated an existing OpenStack private cloud, centralised access through a bastion and made that access highly available with automatic failover and failback.',
       fr: 'Automatisation d’un cloud privé OpenStack existant, centralisation des accès via un bastion et haute disponibilité de cet accès avec failover et failback automatiques.',
@@ -132,6 +137,8 @@ export const projects: Project[] = [
     title: { en: 'TunisiaHub — Cloud-Native Deployment on a Private OpenStack Cloud', fr: 'TunisiaHub — Déploiement cloud-native sur un cloud privé OpenStack' },
     subtitle: { en: 'Integrated Project — ESPRIT · Team project', fr: 'Projet intégré — ESPRIT · Projet d’équipe' },
     period: { en: 'Oct 2025 – Jun 2026', fr: 'Oct. 2025 – juin 2026' },
+    start: '2025-10',
+    end: '2026-06',
     summary: {
       en: 'A tourism platform built as a team and deployed as containers on Kubernetes, running on a private OpenStack cloud.',
       fr: 'Une plateforme touristique développée en équipe et déployée en conteneurs sur Kubernetes, au-dessus d’un cloud privé OpenStack.',
@@ -195,6 +202,8 @@ export const projects: Project[] = [
     title: { en: 'CI/CD Pipeline with Jenkins & Docker', fr: 'Pipeline CI/CD avec Jenkins et Docker' },
     subtitle: { en: 'DevOps module — ESPRIT', fr: 'Module DevOps — ESPRIT' },
     period: { en: 'Sep 2026', fr: 'Sept. 2026' },
+    start: '2026-09',
+    end: '2026-09',
     summary: {
       en: 'Containerised a Spring Boot & Angular application and automated its build and deployment with Jenkins pipelines.',
       fr: 'Conteneurisation d’une application Spring Boot & Angular et automatisation de son build et de son déploiement avec des pipelines Jenkins.',
@@ -247,6 +256,8 @@ export const projects: Project[] = [
     title: { en: 'Microservices Project Management Platform', fr: 'Plateforme de gestion de projets en microservices' },
     subtitle: { en: 'Bachelor’s final-year internship — Createch · Pair project', fr: 'Stage de fin d’études (Licence) — Createch · Projet en binôme' },
     period: { en: 'Feb – May 2024', fr: 'Févr. – mai 2024' },
+    start: '2024-02',
+    end: '2024-05',
     summary: {
       en: 'A project-management platform built in a pair, with Spring Boot microservices, an Angular frontend, Keycloak security and Power BI analytics.',
       fr: 'Une plateforme de gestion de projets réalisée en binôme, avec des microservices Spring Boot, un frontend Angular, la sécurité Keycloak et l’analyse Power BI.',
@@ -290,6 +301,8 @@ export const projects: Project[] = [
     title: { en: 'StuDar — Student Housing & Furniture Platform', fr: 'StuDar — Plateforme logement et mobilier étudiant' },
     subtitle: { en: 'Integrated Project (PIDEV) — ESPRIT · Team project', fr: 'Projet intégré (PIDEV) — ESPRIT · Projet d’équipe' },
     period: { en: 'Oct 2024 – May 2025', fr: 'Oct. 2024 – mai 2025' },
+    start: '2024-10',
+    end: '2025-05',
     summary: {
       en: 'A web and desktop platform helping students find housing without agency fees, trade second-hand furniture and arrange its transport.',
       fr: 'Une plateforme web et desktop qui aide les étudiants à trouver un logement sans frais d’agence, à échanger du mobilier d’occasion et à organiser son transport.',
@@ -336,3 +349,8 @@ export const projects: Project[] = [
     repo: { status: 'pending' },
   },
 ];
+
+/** Most recent first (by end date, then start date) — same order in every language. */
+export const projects: Project[] = [...projectList].sort(
+  (a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start),
+);

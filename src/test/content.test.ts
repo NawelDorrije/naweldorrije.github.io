@@ -51,8 +51,8 @@ describe('content integrity', () => {
 
   it('keeps the RIF case study qualitative — no figures or metrics', () => {
     const rif = projects.find((p) => p.id === 'private-cloud-ha')!;
-    const { period, ...rest } = rif;
-    void period;
+    const { period, start, end, ...rest } = rif;
+    void period; void start; void end;
     const withDigits = strings(rest).filter((s) => /\d/.test(s));
     expect(withDigits).toEqual([]);
   });
@@ -81,6 +81,16 @@ describe('content integrity', () => {
         if (u.kind === 'project') expect(projects.find((p) => p.id === u.id)?.stack).toContain(id);
         else expect(experience.find((e) => e.id === u.id)?.stack).toContain(id);
       }
+    }
+  });
+
+  it('orders projects from most recent to oldest', () => {
+    expect(projects.map((p) => p.id)).toEqual(['jenkins-cicd', 'private-cloud-ha', 'tunisiahub-cloud', 'studar', 'createch-microservices']);
+    for (const p of projects) {
+      expect(p.start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+      expect(p.end >= p.start).toBe(true);
+      // the machine-readable end year must match the displayed period
+      expect(p.period.en).toContain(p.end.slice(0, 4));
     }
   });
 
