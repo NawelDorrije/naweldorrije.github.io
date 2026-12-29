@@ -1,0 +1,80 @@
+import type { L, LList } from '../i18n/types';
+import type { TechId } from './tech';
+
+export type Experience = {
+  id: string;
+  company: string;
+  role: L;
+  place: L;
+  period: L;
+  missions: LList;
+  stack: TechId[];
+  /** Related case study, if any. */
+  projectId?: string;
+};
+
+// Content taken from the CV only — no added missions or results.
+export const experience: Experience[] = [
+  {
+    id: 'rif',
+    company: 'RIF Tunisie',
+    role: { en: 'DevOps / Cloud Engineer Intern', fr: 'Stagiaire DevOps / Cloud Engineer' },
+    place: { en: 'Remote', fr: 'À distance' },
+    period: { en: 'Jul – Aug 2026', fr: 'Juil. – août 2026' },
+    missions: {
+      en: [
+        'Automated the provisioning of an OpenStack cloud infrastructure with Terraform — versioned and reproducible.',
+        'Automated VM and service configuration with Ansible.',
+        'Secured and centralised SSH access through a bastion (ProxyJump), limiting Floating IP usage.',
+        'Designed a primary / backup high-availability architecture with automated failover and failback.',
+        'Contributed, as part of the team, to an Nginx reverse proxy exposing applications hosted on private VMs.',
+      ],
+      fr: [
+        'Automatisé le provisionnement d’une infrastructure cloud OpenStack avec Terraform, versionnée et reproductible.',
+        'Automatisé la configuration des VM et des services avec Ansible.',
+        'Sécurisé et centralisé les accès SSH via un bastion (ProxyJump), en limitant l’usage des Floating IP.',
+        'Conçu une architecture haute disponibilité Primary / Backup avec failover et failback automatisés.',
+        'Contribué, en équipe, à un reverse proxy Nginx exposant des applications hébergées sur des VM privées.',
+      ],
+    },
+    stack: ['openstack', 'terraform', 'ansible', 'bastion', 'keepalived', 'nginx'],
+    projectId: 'private-cloud-ha',
+  },
+  {
+    id: 'komutel',
+    company: 'Komutel Tunisie',
+    role: { en: 'Full-Stack Developer Intern', fr: 'Stagiaire développeuse full stack' },
+    place: { en: 'Tunis', fr: 'Tunis' },
+    period: { en: 'Jul – Aug 2025', fr: 'Juil. – août 2025' },
+    missions: {
+      en: [
+        'Developed an HR absence-management application with React.js, Node.js and Express.js.',
+        'Designed and integrated a REST API and KPI dashboards, following Agile / Scrum.',
+      ],
+      fr: [
+        'Développé une application de gestion des absences RH avec React.js, Node.js et Express.js.',
+        'Conçu et intégré une API REST et des tableaux de bord KPI, selon la méthode Agile / Scrum.',
+      ],
+    },
+    stack: ['react', 'node', 'scrum'],
+  },
+  {
+    id: 'createch',
+    company: 'Createch',
+    role: { en: 'Final-Year Intern (Bachelor’s degree)', fr: 'Stage de fin d’études (Licence)' },
+    place: { en: 'Bardo, Tunis', fr: 'Bardo, Tunis' },
+    period: { en: 'Feb – May 2024', fr: 'Févr. – mai 2024' },
+    missions: {
+      en: [
+        'Built, as a pair, a project-management platform with a Spring Boot microservices architecture and Angular.',
+        'Secured authentication and access with Keycloak, and produced Power BI dashboards.',
+      ],
+      fr: [
+        'Réalisé en binôme une plateforme de gestion de projets en architecture microservices avec Spring Boot et Angular.',
+        'Sécurisé l’authentification et les accès avec Keycloak et réalisé des tableaux de bord Power BI.',
+      ],
+    },
+    stack: ['springboot', 'angular', 'keycloak', 'powerbi'],
+    projectId: 'createch-microservices',
+  },
+];
