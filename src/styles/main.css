@@ -319,6 +319,7 @@ dialog.sheet[open] { animation: rise .35s var(--ease); }
 .t-head h3 { font-size: 21px; }
 .t-head .when { font: 500 13.5px var(--font-mono); color: var(--accent); }
 .t-org { color: var(--mute); font-weight: 500; margin-top: -6px; }
+.t-context { color: var(--ink-2); font-size: 15.5px; line-height: 1.6; padding-left: 12px; border-left: 2px solid var(--line-strong); }
 .t-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
 
 /* ─── Education & credentials ─────────────────────────────── */

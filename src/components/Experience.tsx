@@ -23,6 +23,7 @@ export function Experience({ onOpenProject }: { onOpenProject: (id: string) => v
                   <span className="when">{pick(e.period)}</span>
                 </div>
                 <p className="t-org">{e.company} · {pick(e.place)}</p>
+                {e.context && <p className="t-context">{pick(e.context)}</p>}
                 <ul className="ticks">{pick(e.missions).map((m) => <li key={m}>{m}</li>)}</ul>
                 <div className="t-foot">
                   <div className="logos" style={{ marginTop: 0 }}>

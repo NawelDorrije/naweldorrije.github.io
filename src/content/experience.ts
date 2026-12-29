@@ -7,13 +7,17 @@ export type Experience = {
   role: L;
   place: L;
   period: L;
+  /** One-line context: the organisation and the problem addressed. */
+  context?: L;
   missions: LList;
   stack: TechId[];
   /** Related case study, if any. */
   projectId?: string;
 };
 
-// Content taken from the CV only — no added missions or results.
+// Content taken from the CV, and for Komutel from the internship report —
+// no added missions or results, nothing confidential (no device names,
+// people, figures or screenshots from the companies).
 export const experience: Experience[] = [
   {
     id: 'rif',
@@ -46,17 +50,27 @@ export const experience: Experience[] = [
     role: { en: 'Full-Stack Developer Intern', fr: 'Stagiaire développeuse full stack' },
     place: { en: 'Tunis', fr: 'Tunis' },
     period: { en: 'Jul – Aug 2025', fr: 'Juil. – août 2025' },
+    context: {
+      en: 'Tunisian development office of Komutel, a Versaterm Public Safety company specialised in telecommunications and interoperability. The HR team only had raw exports from a biometric time clock, so attendance statistics were compiled by hand.',
+      fr: 'Bureau de développement tunisien de Komutel, société du groupe Versaterm Public Safety spécialisée dans les télécommunications et l’interopérabilité. Le service RH ne disposait que d’exports bruts d’une pointeuse biométrique : les statistiques de présence étaient calculées à la main.',
+    },
     missions: {
       en: [
-        'Developed an HR absence-management application with React.js, Node.js and Express.js.',
-        'Designed and integrated a REST API and KPI dashboards, following Agile / Scrum.',
+        'Gathered and prioritised requirements with the HR team, modelled the system in UML (use-case and class diagrams) and delivered in short Agile iterations, with progress notes and prototype demos.',
+        'Built a Node.js / Express REST API on MySQL that imports staff and entry / exit event files and keeps employee records in sync; tested the endpoints with Postman.',
+        'Developed a React dashboard with global and per-employee indicators — attendance rate, hours worked, absences and late arrivals — with interactive charts and employee search.',
+        'Made the calculations reliable with configurable work schedules (standard, summer, Ramadan) and the Calendarific API, which excludes Tunisian public holidays automatically.',
+        'Secured administrator access (sign-in, password change and reset) and versioned the code with Git on GitHub.',
       ],
       fr: [
-        'Développé une application de gestion des absences RH avec React.js, Node.js et Express.js.',
-        'Conçu et intégré une API REST et des tableaux de bord KPI, selon la méthode Agile / Scrum.',
+        'Recueilli et priorisé les besoins avec le service RH, modélisé le système en UML (cas d’utilisation, classes) et livré par courtes itérations Agile, avec notes d’avancement et démonstrations du prototype.',
+        'Développé une API REST Node.js / Express sur MySQL qui importe les fichiers du personnel et des événements d’entrée / sortie et synchronise les données des employés ; endpoints testés avec Postman.',
+        'Réalisé un tableau de bord React avec des indicateurs globaux et par employé — taux de présence, heures travaillées, absences et retards — avec graphiques interactifs et recherche d’employé.',
+        'Fiabilisé les calculs grâce au paramétrage des horaires (standard, été, ramadan) et à l’API Calendarific, qui exclut automatiquement les jours fériés tunisiens.',
+        'Sécurisé l’accès administrateur (connexion, changement et réinitialisation du mot de passe) et versionné le code avec Git sur GitHub.',
       ],
     },
-    stack: ['react', 'node', 'scrum'],
+    stack: ['react', 'node', 'mysql', 'git', 'github', 'scrum'],
   },
   {
     id: 'createch',

@@ -57,6 +57,14 @@ describe('content integrity', () => {
     expect(withDigits).toEqual([]);
   });
 
+  it('keeps the Komutel experience free of company figures', () => {
+    const k = experience.find((e) => e.id === 'komutel')!;
+    expect(k.context).toBeDefined();
+    const withDigits = strings({ context: k.context, missions: k.missions }).filter((s) => /\d/.test(s));
+    expect(withDigits).toEqual([]);
+    expect(k.missions.en).toHaveLength(k.missions.fr.length);
+  });
+
   it('references only known technologies', () => {
     const known = new Set(Object.keys(tech));
     const used: string[] = [
