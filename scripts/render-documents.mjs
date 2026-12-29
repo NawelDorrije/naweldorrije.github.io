@@ -1,3 +1,4 @@
+/* global document */
 // Renders the public documents from their HTML sources with a local Chromium:
 //   scripts/documents/cv-public.html → public/cv/Nawel-Dorrije-CV.pdf
 //   scripts/documents/og-image.html  → public/og-image.png (1200×630)
