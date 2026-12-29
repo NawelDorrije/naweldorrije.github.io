@@ -447,13 +447,13 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 .cred-group--course .badge-card img, .cred-group--course .badge-card .ph,
 .cred-group--participation .badge-card img, .cred-group--completion .badge-card .ph { width: 52px; height: 52px; border-radius: 12px; }
 .cred-group--completion .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cred-group--completion .badge-card--featured { grid-column: 1 / -1; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px 18px; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
+.cred-group--completion .badge-card--featured .ph { width: 72px; height: 72px; font-size: 16px; }
 @media (max-width: 440px) {
   .cred-group--completion .badges { grid-template-columns: 1fr; }
   .cred-group--completion .badge-card--featured { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px; }
   .cred-group--completion .badge-card--featured .ph { width: 52px; height: 52px; font-size: 13px; }
 }
-.cred-group--completion .badge-card--featured { grid-column: 1 / -1; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px 18px; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
-.cred-group--completion .badge-card--featured .ph { width: 72px; height: 72px; font-size: 16px; }
 .ph--mark { font: 700 13px/1 var(--font-display); letter-spacing: .03em; color: var(--accent); background: var(--accent-soft) !important; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .cred-note { margin: -6px 0 12px; color: var(--mute); font-size: 13.5px; }
 .badge-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
