@@ -30,9 +30,9 @@ export function Experience({ onOpenProject }: { onOpenProject: (id: string) => v
                 {e.context && <p className="xp-context">{pick(e.context)}</p>}
                 <ul className="ticks">{pick(e.missions).map((m) => <li key={m}>{m}</li>)}</ul>
                 <footer className="xp-foot">
-                  <ul className="chips" aria-label={t('caseStack')}>
+                  <ul className="tech-chips" aria-label={t('caseStack')}>
                     {e.stack.map((id) => (
-                      <li key={id} className="chip"><TechLogo id={id} size={15} />{tech[id].label}</li>
+                      <li key={id} className="tech-chip"><TechLogo id={id} size={15} />{tech[id].label}</li>
                     ))}
                   </ul>
                   {e.projectId && (

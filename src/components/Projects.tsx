@@ -45,7 +45,8 @@ export function Projects({ onOpenProject }: { onOpenProject: (id: string) => voi
             {list.map((p) => {
               const logos = uniqueLogos(p.stack).slice(0, 6);
               return (
-              <li key={p.id} className={`card${p.featured ? ' card--featured' : ''}`}>
+              // A click on a technology icon (above the card's click layer) still opens the case study.
+              <li key={p.id} className={`card${p.featured ? ' card--featured' : ''}`} onClick={(e) => { if ((e.target as Element).closest('.logos')) onOpenProject(p.id); }}>
                 <div className="card-top">
                   <span>{pick(p.period)}</span>
                   {p.featured && <span className="badge">{t('featured')}</span>}
@@ -56,7 +57,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (id: string) => voi
                 <div className="logos">
                   <span className="sr-only">{logos.map((id) => tech[id].label).join(', ')}</span>
                   {logos.map((id) => (
-                    <span key={id} className="tile" aria-hidden="true"><TechLogo id={id} /></span>
+                    <span key={id} className="tile" data-tip={tech[id].label} aria-hidden="true"><TechLogo id={id} /></span>
                   ))}
                 </div>
                 <button type="button" className="card-cta" onClick={() => onOpenProject(p.id)} aria-haspopup="dialog">

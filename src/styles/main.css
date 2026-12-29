@@ -77,8 +77,14 @@ ul, ol { margin: 0; padding: 0; }
 .brand svg { width: 38px; height: 38px; }
 :root[data-theme='dark'] .brand rect { fill: #17325e; }
 @media (max-width: 400px) { .header .brand span { display: none; } }
+.brand span { white-space: nowrap; }
+/* Between the mobile menu and wide screens (long French labels): keep one line. */
+@media (min-width: 961px) and (max-width: 1140px) {
+  .header .brand span { display: none; }
+  .nav a { padding-inline: 9px; font-size: 14.5px; }
+}
 .nav { display: flex; align-items: center; gap: 4px; }
-.nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color .2s, background .2s; }
+.nav a { padding: 10px 12px; border-radius: 10px; text-decoration: none; white-space: nowrap; font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color .2s, background .2s; }
 .nav a:hover { color: var(--accent); }
 .nav a[aria-current='true'] { color: var(--accent); background: var(--accent-soft); }
 .tools { display: flex; align-items: center; gap: 8px; }
@@ -257,13 +263,23 @@ ul, ol { margin: 0; padding: 0; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
 .card--featured { background: linear-gradient(180deg, var(--accent-soft), var(--surface) 55%); }
 .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--mute); font-size: 13.5px; }
-.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 12px/1.3 var(--font-mono); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--surface); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); font: 600 12px/1.3 var(--font-mono); white-space: nowrap; }
 .card h3 { font-size: 22px; font-weight: 700; }
 .card-sub { color: var(--accent); font-weight: 600; font-size: 14px; margin-top: -6px; }
 .card p.sum { color: var(--mute); font-size: 15.5px; }
 .logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
 .logos .tile { width: 36px; height: 36px; border-radius: 10px; }
 .logos .tile svg { width: 19px; height: 19px; }
+/* Technology names on hover: the icons sit above the card's click layer, and a click still opens the case study. */
+.card .logos { position: relative; z-index: 1; }
+.tile[data-tip] { position: relative; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.tile[data-tip]:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.tile[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px);
+  padding: 4px 9px; border-radius: 7px; background: var(--ink); color: var(--bg); font: 500 12.5px/1.3 var(--font-body);
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s var(--ease), transform .15s var(--ease); z-index: 5;
+}
+.tile[data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); }
 .card-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; font-size: 15px; min-height: 44px; }
 .card-cta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* whole card is clickable */
 .card-cta svg { transition: transform .25s var(--ease); }
@@ -350,12 +366,12 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 .dg .arrow { fill: var(--mute); }
 .dg .arrow-acc { fill: var(--accent); }
 /* Interactive components: explained on hover / tap / focus; the others fade back. */
-.dg .node { cursor: pointer; outline: none; }
-.dg .node, .dg .is-dim { transition: opacity .25s var(--ease); }
+.dg .dg-node { cursor: pointer; outline: none; }
+.dg .dg-node, .dg .is-dim { transition: opacity .25s var(--ease); }
 .dg .is-dim { opacity: .42; }
-.dg .node rect, .dg .node circle { transition: fill .2s var(--ease), stroke .2s var(--ease), stroke-width .2s var(--ease); }
-.dg .node:hover rect, .dg .node.is-on rect, .dg .node.is-on circle { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent-soft); }
-.dg .node:focus-visible rect, .dg .node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.dg .dg-node rect, .dg .dg-node circle { transition: fill .2s var(--ease), stroke .2s var(--ease), stroke-width .2s var(--ease); }
+.dg .dg-node:hover rect, .dg .dg-node.is-on rect, .dg .dg-node.is-on circle { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent-soft); }
+.dg .dg-node:focus-visible rect, .dg .dg-node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
 /* Guided tour: the main flow lines run while it plays. */
 .dg.is-playing .ln-acc { stroke-dasharray: 7 5; animation: dg-flow .9s linear infinite; }
 @keyframes dg-flow { to { stroke-dashoffset: -12; } }
@@ -398,9 +414,9 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 .org-mark img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
 .org-mark--sm { width: 36px; height: 36px; border-radius: 10px; font-size: 12.5px; }
 /* Named technology chips */
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-soft); font-size: 13px; font-weight: 500; color: var(--ink-2); }
-@media (max-width: 640px) { .chips { gap: 5px; } .chip { font-size: 12.5px; padding: 3px 8px 3px 6px; gap: 5px; } .xp-card .ticks li { font-size: 15px; } }
+.tech-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-soft); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+@media (max-width: 640px) { .tech-chips { gap: 5px; } .tech-chip { font-size: 12.5px; padding: 3px 8px 3px 6px; gap: 5px; } .xp-card .ticks li { font-size: 15px; } }
 
 /* ─── Education & credentials ─────────────────────────────── */
 /* ─── Education & credentials: two balanced columns ───────── */

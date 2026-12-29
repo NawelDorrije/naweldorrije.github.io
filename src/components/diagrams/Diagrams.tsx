@@ -112,7 +112,7 @@ function Box({ x, y, w, h, title, sub, acc, r = 10, id, tab = true }: BoxProps) 
   };
   return (
     <g
-      className={`node${on ? ' is-on' : ''}${dim ? ' is-dim' : ''}`}
+      className={`dg-node${on ? ' is-on' : ''}${dim ? ' is-dim' : ''}`}
       role="button"
       tabIndex={tab ? 0 : -1}
       aria-label={`${node.t} — ${node.d}`}
@@ -177,7 +177,7 @@ function VipNode() {
   if (!c || !node) return null;
   return (
     <g
-      className={`node${on ? ' is-on' : ''}${c.active && !on ? ' is-dim' : ''}`}
+      className={`dg-node${on ? ' is-on' : ''}${c.active && !on ? ' is-dim' : ''}`}
       role="button"
       tabIndex={0}
       aria-label={`${node.t} — ${node.d}`}
