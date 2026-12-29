@@ -44,6 +44,20 @@ describe('content integrity', () => {
     expect(issues).toEqual([]);
   });
 
+  it('uses typographic apostrophes in French', () => {
+    const fr: string[] = [];
+    const collect = (v: unknown): void => {
+      if (!v || typeof v !== 'object') return;
+      if (Array.isArray(v)) return v.forEach(collect);
+      const o = v as Record<string, unknown>;
+      if ('fr' in o) strings(o.fr, fr);
+      Object.entries(o).forEach(([k, x]) => { if (k !== 'fr') collect(x); });
+    };
+    collect(allContent);
+    expect(fr.length).toBeGreaterThan(50);
+    expect(fr.filter((s) => /\p{L}'\p{L}/u.test(s))).toEqual([]);
+  });
+
   it('never contains IP addresses or CIDR ranges (confidentiality)', () => {
     const ipv4 = /\b(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?\b/;
     const leaks = strings(allContent).filter((s) => ipv4.test(s));

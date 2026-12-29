@@ -3,7 +3,7 @@ import type { TechId } from './tech';
 
 export const about: L = {
   en: "I'm a final-year Computer Engineering student at ESPRIT, specialising in Cloud Computing (ARCTIC). Passionate about Cloud infrastructure, DevOps and automation, I enjoy building reliable, scalable and secure environments using modern technologies. My background in software development helps me understand the complete application lifecycle, from development to deployment and monitoring. I'm currently looking for a six-month PFE internship starting in January 2027.",
-  fr: "Élève ingénieure en dernière année d'informatique à ESPRIT, spécialisée en Cloud Computing (ARCTIC). Passionnée par l'infrastructure Cloud, le DevOps et l'automatisation, j'aime concevoir des environnements fiables, évolutifs et sécurisés avec des technologies modernes. Mon expérience en développement logiciel m'aide à comprendre tout le cycle de vie d'une application, du développement au déploiement et au monitoring. Je recherche actuellement un stage PFE de six mois à partir de janvier 2027.",
+  fr: 'Élève ingénieure en dernière année d’informatique à ESPRIT, spécialisée en Cloud Computing (ARCTIC). Passionnée par l’infrastructure Cloud, le DevOps et l’automatisation, j’aime concevoir des environnements fiables, évolutifs et sécurisés avec des technologies modernes. Mon expérience en développement logiciel m’aide à comprendre tout le cycle de vie d’une application, du développement au déploiement et au monitoring. Je recherche actuellement un stage PFE de six mois à partir de janvier 2027.',
 };
 
 /** Quick facts shown beside the About text. */
