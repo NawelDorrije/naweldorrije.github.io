@@ -10,18 +10,27 @@ declare global {
   }
 }
 
+const SCRIPT_SRC = 'https://gc.zgo.at/count.js';
+let loaded = false;
+
+/** Inject the official GoatCounter script once (safe to call several times). */
 export function initAnalytics() {
   const code = site.goatcounterCode.trim();
-  if (!code || typeof document === 'undefined') return;
+  if (loaded || !code || typeof document === 'undefined') return;
   if (!/^[a-z0-9-]+$/i.test(code)) return;
+  if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
+  loaded = true;
   const s = document.createElement('script');
   s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
+  s.src = SCRIPT_SRC;
   s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
   document.head.appendChild(s);
 }
 
-/** Record a named event, e.g. "click-github" or "project-open-jenkins-cicd". */
+/**
+ * Record a named event, e.g. "click-github" or "project-open-jenkins-cicd".
+ * Only fixed, non-personal names are ever sent: never form content, emails or IDs.
+ */
 export function track(event: string) {
   try {
     window.goatcounter?.count({ path: event, title: event, event: true });

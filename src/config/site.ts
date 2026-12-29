@@ -24,6 +24,7 @@ export const site = {
   /**
    * GoatCounter site code (the "xxx" in https://xxx.goatcounter.com).
    * Leave empty to disable analytics entirely.
+   * Dashboard: https://naweldorrije.goatcounter.com
    */
-  goatcounterCode: '',
+  goatcounterCode: 'naweldorrije',
 } as const;
