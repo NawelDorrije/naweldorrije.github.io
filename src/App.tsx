@@ -3,6 +3,7 @@ import { useI18n } from './i18n/useI18n';
 import { useTheme } from './lib/theme';
 import { projects } from './content/projects';
 import { track } from './lib/analytics';
+import { installAnchorScroll } from './lib/anchorScroll';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -27,6 +28,9 @@ export default function App() {
   const { t } = useI18n();
   const { theme, toggle } = useTheme();
   const [openId, setOpenId] = useState<string | null>(() => caseFromHash());
+
+  // Section links land exactly under the header despite lazily rendered sections.
+  useEffect(() => installAnchorScroll(), []);
 
   // Case studies are deep-linkable: #case-<id>
   useEffect(() => {
