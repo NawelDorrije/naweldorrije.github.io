@@ -7,10 +7,9 @@ import { tech } from '../content/tech';
 import { TechLogo } from './TechLogo';
 import { track } from '../lib/analytics';
 
-// Node positions around the portrait, as % of the stage (left, top).
-const spots: [number, number][] = [
-  [3, 6], [86, 12], [-1, 34], [90, 40], [4, 62], [87, 68], [10, 86], [80, 90],
-];
+// Technologies alternate between the left and right rails around the portrait.
+const leftTech = heroTech.filter((_, i) => i % 2 === 0);
+const rightTech = heroTech.filter((_, i) => i % 2 === 1);
 
 export function Hero() {
   const { t } = useI18n();
@@ -36,17 +35,15 @@ export function Hero() {
       const r = el.getBoundingClientRect();
       const panel = el.querySelector('.panel')?.getBoundingClientRect();
       if (!panel || r.width === 0) return;
-      const L = panel.left - r.left, R = panel.right - r.left, T = panel.top - r.top;
+      const L = panel.left - r.left, R = panel.right - r.left;
       const paths = [...el.querySelectorAll<HTMLElement>('.node')].map((n, i) => {
         const b = n.getBoundingClientRect();
-        const cx = b.left - r.left + b.width / 2, cy = b.top - r.top + b.height / 2;
-        const left = cx < (L + R) / 2;
-        const sx = left ? b.right - r.left : b.left - r.left;
-        const ex = cy < T + 24 ? Math.min(Math.max(cx, L + 40), R - 40) : left ? L : R;
-        const ey = cy < T + 24 ? T : Math.max(cy, T + 30);
-        const mx = (sx + ex) / 2;
-        const d = `M${sx.toFixed(1)} ${cy.toFixed(1)} C ${mx.toFixed(1)} ${cy.toFixed(1)}, ${mx.toFixed(1)} ${ey.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-        return `<path class="wire" d="${d}"/><path class="pulse" style="animation-delay:${(i * 0.6).toFixed(1)}s" d="${d}"/><circle class="port" cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4"/>`;
+        const left = n.closest('.rail--left') !== null;
+        const y = (b.top - r.top + b.height / 2).toFixed(1);
+        const sx = (left ? b.right - r.left : b.left - r.left).toFixed(1);
+        const ex = (left ? L : R).toFixed(1);
+        const d = `M${sx} ${y} H ${ex}`;
+        return `<path class="wire" d="${d}"/><path class="pulse" style="animation-delay:${(i * 0.6).toFixed(1)}s" d="${d}"/><circle class="port" cx="${ex}" cy="${y}" r="3.5"/>`;
       });
       s.innerHTML = paths.join('');
     };
@@ -92,11 +89,15 @@ export function Hero() {
         </div>
 
         <div className="stage" ref={stage}>
+          <ul className="sr-only">
+            {heroTech.map((id) => <li key={id}>{tech[id].label}</li>)}
+          </ul>
+          <Rail ids={leftTech} side="left" />
           <div className="panel">
             <img
               src="/images/nawel-dorrije-640.webp"
               srcSet="/images/nawel-dorrije-420.webp 420w, /images/nawel-dorrije-640.webp 640w, /images/nawel-dorrije-1040.webp 1040w"
-              sizes="(max-width: 860px) 64vw, 520px"
+              sizes="(max-width: 860px) 60vw, 460px"
               width={1040}
               height={1387}
               alt={t('photoAlt')}
@@ -104,21 +105,25 @@ export function Hero() {
               decoding="async"
             />
           </div>
+          <Rail ids={rightTech} side="right" />
           <svg ref={svg} className="links" aria-hidden="true" />
-          <ul className="sr-only">
-            {heroTech.map((id) => <li key={id}>{tech[id].label}</li>)}
-          </ul>
-          {heroTech.map((id, i) => {
-            const [x, y] = spots[i % spots.length]!;
-            return (
-              <span key={id} className="node" style={{ left: `clamp(0px, ${x}%, calc(100% - 58px))`, top: `${y}%`, animationDelay: `${-i * 0.9}s` }} aria-hidden="true" title={tech[id].label}>
-                <TechLogo id={id} />
-                <b>{tech[id].label}</b>
-              </span>
-            );
-          })}
         </div>
       </div>
     </section>
+  );
+}
+
+function Rail({ ids, side }: { ids: typeof heroTech; side: 'left' | 'right' }) {
+  return (
+    <div className={`rail rail--${side}`} aria-hidden="true">
+      {ids.map((id, i) => (
+        <span key={id} className="node-item" title={tech[id].label}>
+          <span className="node" style={{ animationDelay: `${-(i * 1.7 + (side === 'right' ? 0.85 : 0))}s` }}>
+            <TechLogo id={id} />
+          </span>
+          <b>{tech[id].label}</b>
+        </span>
+      ))}
+    </div>
   );
 }
