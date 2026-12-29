@@ -7,7 +7,7 @@ export function About() {
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="wrap">
         <div className="section-head">
-          <span className="kicker">{t('navAbout')}</span>
+          <span className="kicker"><span className="kicker-n">01</span>{t('kickerAbout')}</span>
           <h2 id="about-title">{t('aboutTitle')}</h2>
         </div>
         <div className="about">

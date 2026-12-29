@@ -19,7 +19,7 @@ export function Skills({ onOpenProject }: { onOpenProject: (id: string) => void 
     <section id="skills" className="section section--soft" aria-labelledby="skills-title">
       <div className="wrap">
         <div className="section-head">
-          <span className="kicker">{t('navSkills')}</span>
+          <span className="kicker"><span className="kicker-n">02</span>{t('kickerSkills')}</span>
           <h2 id="skills-title">{t('skillsTitle')}</h2>
           <p>{t('skillsIntro')}</p>
         </div>

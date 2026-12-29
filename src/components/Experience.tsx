@@ -11,7 +11,7 @@ export function Experience({ onOpenProject }: { onOpenProject: (id: string) => v
     <section id="experience" className="section section--soft" aria-labelledby="exp-title">
       <div className="wrap">
         <div className="section-head">
-          <span className="kicker">{t('navExperience')}</span>
+          <span className="kicker"><span className="kicker-n">04</span>{t('kickerExperience')}</span>
           <h2 id="exp-title">{t('experienceTitle')}</h2>
         </div>
         <ol className="timeline">

@@ -32,7 +32,7 @@ export function Education() {
     <section id="education" className="section" aria-labelledby="edu-title">
       <div className="wrap">
         <div className="section-head">
-          <span className="kicker">{t('navEducation')}</span>
+          <span className="kicker"><span className="kicker-n">05</span>{t('kickerEducation')}</span>
           <h2 id="edu-title">{t('educationTitle')} &amp; {t('certificationsTitle').toLowerCase()}</h2>
         </div>
         <div className="edu">

@@ -44,6 +44,12 @@ export const ui = {
     fr: 'Portrait de Nawel Dorrije, souriante, portant des lunettes et un blazer noir',
   },
 
+  kickerAbout: { en: 'Profile', fr: 'Profil' },
+  kickerSkills: { en: 'Stack', fr: 'Stack technique' },
+  kickerProjects: { en: 'Case studies', fr: 'Études de cas' },
+  kickerExperience: { en: 'Career path', fr: 'Parcours professionnel' },
+  kickerEducation: { en: 'Learning path', fr: 'Parcours académique' },
+  kickerContact: { en: 'Get in touch', fr: 'Prendre contact' },
   aboutTitle: { en: 'About me', fr: 'À propos' },
 
   skillsTitle: { en: 'Technical skills', fr: 'Compétences techniques' },

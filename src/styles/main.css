@@ -25,15 +25,21 @@ ul, ol { margin: 0; padding: 0; }
 .skip:focus { top: 12px; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: clamp(64px, 9vw, 112px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.section { --pad: clamp(56px, 7vw, 88px); padding-block: var(--pad); content-visibility: auto; contain-intrinsic-size: auto 900px; }
 /* Set on the first in-page navigation (src/lib/anchorScroll.ts) so anchors land exactly. */
 .sections-ready .section { content-visibility: visible; }
 .section--soft { background: var(--bg-soft); }
-.section-head { display: grid; gap: 12px; margin-bottom: clamp(32px, 5vw, 52px); max-width: 720px; }
-.section-head h2 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; }
-.section-head p { color: var(--mute); font-size: 17px; }
-.kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--font-mono); color: var(--accent); }
-.kicker::before { content: ''; width: 22px; height: 1.5px; background: currentColor; border-radius: 2px; }
+.section-head { display: grid; gap: 10px; margin-bottom: clamp(28px, 3.6vw, 44px); max-width: 720px; }
+.section-head h2, .contact-title { font-size: clamp(30px, 3.8vw, 42px); font-weight: 700; }
+.section-head p { color: var(--mute); font-size: 16.5px; max-width: 70ch; }
+.contact-title { margin-top: 10px; }
+/* Section label = a node of the topology: a link comes down from the section edge into it. */
+.kicker { position: relative; display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1 var(--font-mono); color: var(--accent); letter-spacing: .02em; }
+.kicker::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; background: var(--bg); box-sizing: border-box; }
+.section--soft .kicker::before { background: var(--bg-soft); }
+.kicker::after { content: ''; position: absolute; left: 4px; bottom: calc(100% + 6px); width: 1px; height: calc(var(--pad, 64px) - 6px); background: linear-gradient(to top, var(--line-strong) 55%, transparent); pointer-events: none; }
+.kicker-n { color: var(--mute); }
+.kicker-n::after { content: '/'; margin-left: 10px; color: var(--line-strong); }
 
 /* ─── Buttons ─────────────────────────────────────────────── */
 .btn {
@@ -385,7 +391,7 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 
 /* ─── Contact ─────────────────────────────────────────────── */
 .contact { background: linear-gradient(180deg, var(--bg-soft), var(--panel)); }
-.contact.section { padding-block: clamp(48px, 6vw, 80px); }
+.contact.section { --pad: clamp(48px, 6vw, 80px); }
 /* Both columns share one height: the form starts and ends with the contact block. */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4.5vw, 56px); align-items: stretch; }
 .contact h2 { font-size: clamp(34px, 4.6vw, 50px); }

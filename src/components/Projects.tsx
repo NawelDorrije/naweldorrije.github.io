@@ -25,7 +25,7 @@ export function Projects({ onOpenProject }: { onOpenProject: (id: string) => voi
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="wrap">
         <div className="section-head">
-          <span className="kicker">{t('navProjects')}</span>
+          <span className="kicker"><span className="kicker-n">03</span>{t('kickerProjects')}</span>
           <h2 id="projects-title">{t('projectsTitle')}</h2>
           <p>{t('projectsIntro')}</p>
         </div>

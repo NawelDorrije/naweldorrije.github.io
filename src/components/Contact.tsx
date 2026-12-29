@@ -10,8 +10,8 @@ export function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div>
-          <span className="kicker">{t('navContact')}</span>
-          <h2 id="contact-title" style={{ marginTop: 12 }}>{t('contactTitle')}</h2>
+          <span className="kicker"><span className="kicker-n">06</span>{t('kickerContact')}</span>
+          <h2 id="contact-title" className="contact-title">{t('contactTitle')}</h2>
           <p className="contact-lead">{t('contactLead')}</p>
           <div className="direct">
             <h3>{t('contactDirect')}</h3>
