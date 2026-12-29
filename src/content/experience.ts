@@ -4,6 +4,10 @@ import type { TechId } from './tech';
 export type Experience = {
   id: string;
   company: string;
+  /** Initials shown in the organisation badge (no official logo with clear reuse terms was found). */
+  mark: string;
+  /** Optional official logo (in /public/logos) — only if its use is authorised. */
+  logo?: string;
   role: L;
   place: L;
   period: L;
@@ -22,20 +26,19 @@ export const experience: Experience[] = [
   {
     id: 'rif',
     company: 'RIF Tunisie',
+    mark: 'RIF',
     role: { en: 'DevOps / Cloud Engineer Intern', fr: 'Stagiaire DevOps / Cloud Engineer' },
     place: { en: 'Remote', fr: 'À distance' },
     period: { en: 'Jul – Aug 2026', fr: 'Juil. – août 2026' },
     missions: {
       en: [
-        'Automated the provisioning of an OpenStack cloud infrastructure with Terraform — versioned and reproducible.',
-        'Automated VM and service configuration with Ansible.',
+        'Automated OpenStack provisioning with Terraform and VM / service configuration with Ansible — versioned and reproducible.',
         'Secured and centralised SSH access through a bastion (ProxyJump), limiting Floating IP usage.',
         'Designed a primary / backup high-availability architecture with automated failover and failback.',
         'Contributed, as part of the team, to an Nginx reverse proxy exposing applications hosted on private VMs.',
       ],
       fr: [
-        'Automatisé le provisionnement d’une infrastructure cloud OpenStack avec Terraform, versionnée et reproductible.',
-        'Automatisé la configuration des VM et des services avec Ansible.',
+        'Automatisé le provisionnement OpenStack avec Terraform et la configuration des VM et des services avec Ansible, de façon versionnée et reproductible.',
         'Sécurisé et centralisé les accès SSH via un bastion (ProxyJump), en limitant l’usage des Floating IP.',
         'Conçu une architecture haute disponibilité Primary / Backup avec failover et failback automatisés.',
         'Contribué, en équipe, à un reverse proxy Nginx exposant des applications hébergées sur des VM privées.',
@@ -47,6 +50,7 @@ export const experience: Experience[] = [
   {
     id: 'komutel',
     company: 'Komutel Tunisie',
+    mark: 'KT',
     role: { en: 'Full-Stack Developer Intern', fr: 'Stagiaire développeuse full stack' },
     place: { en: 'Tunis', fr: 'Tunis' },
     period: { en: 'Jul – Aug 2025', fr: 'Juil. – août 2025' },
@@ -72,6 +76,7 @@ export const experience: Experience[] = [
   {
     id: 'createch',
     company: 'Createch',
+    mark: 'CR',
     role: { en: 'Final-Year Intern (Bachelor’s degree)', fr: 'Stage de fin d’études (Licence)' },
     place: { en: 'Bardo, Tunis', fr: 'Bardo, Tunis' },
     period: { en: 'Feb – May 2024', fr: 'Févr. – mai 2024' },
