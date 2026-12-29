@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Source of public/og-image.png (1200×630) — rendered by `npm run render -- og`. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body { position: relative; font-family: 'Inter', sans-serif; color: #eaf2fb;
+        background: radial-gradient(900px 500px at 85% 20%, #17325e 0%, transparent 60%), #071325; }
+      .grid { position: absolute; inset: 0; opacity: .35;
+        background-image: linear-gradient(#16294a 1px, transparent 1px), linear-gradient(90deg, #16294a 1px, transparent 1px);
+        background-size: 48px 48px; mask-image: linear-gradient(90deg, transparent, #000 60%); }
+      .text { position: absolute; left: 72px; top: 70px; width: 680px; }
+      .logo { display: flex; align-items: center; gap: 14px; font-family: 'Space Grotesk'; font-weight: 600; font-size: 24px; }
+      .logo svg { width: 52px; height: 52px; }
+      .pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 54px; padding: 8px 16px; border-radius: 999px;
+        background: #10264a; border: 1px solid #23406e; font-family: 'IBM Plex Mono'; font-size: 18px; color: #c6ddf2; }
+      .pill i { width: 10px; height: 10px; border-radius: 50%; background: #7f9ff6; box-shadow: 0 0 0 4px #7f9ff633; }
+      h1 { margin-top: 22px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 84px; line-height: .98; letter-spacing: -.02em; }
+      .role { margin-top: 22px; font-size: 30px; font-weight: 600; }
+      .tag { margin-top: 10px; font-size: 22px; color: #9db6f7; font-weight: 500; }
+      .url { position: absolute; left: 72px; bottom: 54px; font-family: 'IBM Plex Mono'; font-size: 20px; color: #8ea3bf; }
+      .photo { position: absolute; right: 70px; bottom: 0; width: 380px; height: 520px; border-radius: 28px 28px 0 0; overflow: hidden;
+        background: linear-gradient(180deg, #c6ddf2, #2b59c3 75%, #17325e); border: 1px solid #2c4b7d; border-bottom: 0; }
+      .photo img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 400px; }
+      .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #7f9ff6; background: #071325; }
+      .wire { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, #7f9ff6); }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="text">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#17325e" /><path d="M12 34V14l12 20V14h3a10 10 0 0 1 0 20h-3" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="14" r="3" fill="#7f9ff6" /><circle cx="37" cy="24" r="3" fill="#7f9ff6" /></svg>
+        Nawel Dorrije
+      </div>
+      <div class="pill"><i></i>Open to PFE Opportunities — 2027</div>
+      <h1>Nawel<br />Dorrije</h1>
+      <div class="role">Cloud &amp; DevOps Engineering Student</div>
+      <div class="tag">Building Reliable, Scalable &amp; Automated Infrastructure.</div>
+    </div>
+    <div class="url">naweldorrije.github.io</div>
+    <div class="wire" style="left: 640px; top: 250px; width: 110px"></div><div class="dot" style="left: 744px; top: 244px"></div>
+    <div class="wire" style="left: 660px; top: 420px; width: 90px"></div><div class="dot" style="left: 744px; top: 414px"></div>
+    <div class="photo"><img src="../../public/images/nawel-dorrije-640.webp" alt="" /></div>
+  </body>
+</html>
