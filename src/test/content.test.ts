@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { projects, categories } from '../content/projects';
 import { experience } from '../content/experience';
 import { education } from '../content/education';
-import { certifications, training } from '../content/credentials';
+import { certifications, hedera, training } from '../content/credentials';
 import { skillDomains, techNotes } from '../content/skills';
 import { about, facts, heroTech } from '../content/profile';
 import { tech, type TechId } from '../content/tech';
 import { ui } from '../content/ui';
 import { usageOf } from '../lib/usage';
 
-const allContent = { projects, experience, education, certifications, training, skillDomains, techNotes, about, facts, ui };
+const allContent = { projects, experience, education, certifications, hedera, training, skillDomains, techNotes, about, facts, ui };
 
 /** Collect every string inside a value, recursively. */
 function strings(v: unknown, out: string[] = []): string[] {
@@ -115,7 +115,10 @@ describe('content integrity', () => {
   });
 
   it('links only to HTTPS verification pages', () => {
-    for (const c of [...certifications, ...training]) expect(c.verifyUrl).toMatch(/^https:\/\//);
+    for (const c of [...certifications, ...hedera, ...training]) expect(c.verifyUrl).toMatch(/^https:\/\//);
+    // Hedera certificates link to the issuer's certificate server, newest first.
+    expect(hedera.map((c) => c.id)).toEqual(['hedera-hcda', 'hedera-hcf', 'hedera-hbf']);
+    for (const c of hedera) expect(c.verifyUrl).toMatch(/^https:\/\/certs\.hashgraphdev\.com\//);
     for (const p of projects) if (p.repo.status === 'public') expect(p.repo.url).toMatch(/^https:\/\/github\.com\/NawelDorrije\//);
   });
 

@@ -113,7 +113,13 @@ export const ui = {
   certificationsTitle: { en: 'Certifications', fr: 'Certifications' },
   trainingTitle: { en: 'Training & achievements', fr: 'Formations et distinctions' },
   credTraining: { en: 'Training badges', fr: 'Badges de formation' },
+  credCompletion: { en: 'Hedera certificates of completion', fr: 'Certificats d’achèvement Hedera' },
+  credCompletionNote: {
+    en: 'Courses with a final exam, issued by The Hashgraph Association — not by Hedera Hashgraph, LLC.',
+    fr: 'Cours avec examen final, délivrés par The Hashgraph Association — et non par Hedera Hashgraph, LLC.',
+  },
   credCourse: { en: 'Online course certificates', fr: 'Certificats de cours en ligne' },
+  verifyCertificate: { en: 'Verify certificate', fr: 'Vérifier le certificat' },
   credParticipation: { en: 'Participation badges', fr: 'Badges de participation' },
   verify: { en: 'Verify Credential', fr: 'Vérifier le certificat' },
   issuedBy: { en: 'Issued by', fr: 'Délivré par' },

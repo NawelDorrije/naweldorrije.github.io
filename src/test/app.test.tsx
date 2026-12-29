@@ -141,11 +141,15 @@ describe('portfolio', () => {
   it('separates training badges, course certificates and participation badges', () => {
     renderApp();
     const section = document.getElementById('education')!;
-    for (const name of ['Training badges', 'Online course certificates', 'Participation badges']) {
+    for (const name of ['Training badges', 'Hedera certificates of completion', 'Online course certificates', 'Participation badges']) {
       expect(within(section).getByRole('heading', { level: 3, name })).toBeInTheDocument();
     }
     // Short display titles, official titles kept for screen readers.
     expect(within(section).getByRole('heading', { level: 4, name: 'Cloud Operations' })).toBeInTheDocument();
     expect(within(section).getByRole('link', { name: /AWS Academy Graduate – Cloud Operations – Training Badge/ })).toHaveAttribute('href', expect.stringContaining('credly.com'));
+    // Hedera: issued by The Hashgraph Association, each with its own verification link.
+    const hcda = within(section).getByRole('link', { name: /Verify certificate.*Hedera Certified Developer Associate HCDA/ });
+    expect(hcda).toHaveAttribute('href', expect.stringMatching(/^https:\/\/certs\.hashgraphdev\.com\//));
+    expect(within(section).getAllByRole('link', { name: /^Verify certificate/ })).toHaveLength(3);
   });
 });

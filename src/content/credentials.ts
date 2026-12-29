@@ -6,13 +6,18 @@ export type Credential = {
   title: string;
   /** Shorter display title; falls back to the official one. */
   short?: L;
-  /** Training badge (AWS Academy), online-course certificate or participation badge.
-   *  None of these is a professional certification exam. */
-  kind: 'training' | 'course' | 'participation';
+  /** Training badge (AWS Academy), certificate of completion of a course with a final exam
+   *  (Hedera courses by The Hashgraph Association), online-course certificate or participation badge.
+   *  None of these is a proctored professional certification exam. */
+  kind: 'training' | 'completion' | 'course' | 'participation';
   issuer: string;
   date: L;
   /** Path under /public, or undefined when no official visual exists. */
   image?: string;
+  /** Short code shown in the badge tile when no official visual may be used (e.g. "HCDA"). */
+  mark?: string;
+  /** Highlighted card (technical credential). */
+  featured?: boolean;
   verifyUrl: string;
   tags?: string[];
   note?: L;
@@ -42,6 +47,51 @@ export const certifications: Credential[] = [
     image: '/badges/aws-cloud-operations.webp',
     verifyUrl: 'https://www.credly.com/badges/6425dddc-de67-4b0f-bf8f-c08edc0b00e9/public_url',
     tags: ['AWS Cloud Operations', 'AWS Cloud Best Practices', 'AWS Cloud Computing'],
+  },
+];
+
+// Hedera courses — read from the certificates themselves ("Certificate of Completion",
+// The Hashgraph Association; "managed by The Hashgraph Association and not by Hedera Hashgraph, LLC")
+// and from the official course pages on hashgraphdev.com (duration, final exam, module names).
+// The PDFs show only the name, the course and the completion date. THA logos may not be reused
+// without permission, so the tiles show the course code.
+export const hedera: Credential[] = [
+  {
+    id: 'hedera-hcda',
+    title: 'Hedera Certified Developer Associate HCDA',
+    short: { en: 'Hedera Certified Developer Associate', fr: 'Hedera Certified Developer Associate' },
+    kind: 'completion',
+    issuer: 'The Hashgraph Association',
+    date: { en: 'Nov 2026', fr: 'Nov. 2026' },
+    mark: 'HCDA',
+    featured: true,
+    verifyUrl: 'https://certs.hashgraphdev.com/f1380e48-4b44-49ee-b91a-4476604508cd.pdf?v=c786f959',
+    note: { en: 'Developer course · 7 hours · final exam', fr: 'Cours développeur · 7 heures · examen final' },
+    tags: ['Hedera Token Service', 'Hedera Consensus Service', 'Smart Contract Service', 'DevOps Best Practices'],
+  },
+  {
+    id: 'hedera-hcf',
+    title: 'Hedera Certified Foundation HCF',
+    short: { en: 'Hedera Certified Foundation', fr: 'Hedera Certified Foundation' },
+    kind: 'completion',
+    issuer: 'The Hashgraph Association',
+    date: { en: 'Oct 2026', fr: 'Oct. 2026' },
+    mark: 'HCF',
+    verifyUrl: 'https://certs.hashgraphdev.com/cc0b4f36-e5ce-4e4f-8c0f-68fd5912f1e4.pdf?v=3fb5f1bf',
+    note: { en: '5 hours · final exam', fr: '5 heures · examen final' },
+    tags: ['Introduction to DLT', 'Hedera Fundamentals'],
+  },
+  {
+    id: 'hedera-hbf',
+    title: 'Hedera Business Foundation HBF',
+    short: { en: 'Hedera Business Foundation', fr: 'Hedera Business Foundation' },
+    kind: 'completion',
+    issuer: 'The Hashgraph Association',
+    date: { en: 'Oct 2026', fr: 'Oct. 2026' },
+    mark: 'HBF',
+    verifyUrl: 'https://certs.hashgraphdev.com/3c05070c-dbf3-4209-9381-a8144c0a64ff.pdf?v=6211f7cb',
+    note: { en: '4 hours · final exam', fr: '4 heures · examen final' },
+    tags: ['Tokenization', 'Digital Identity'],
   },
 ];
 
