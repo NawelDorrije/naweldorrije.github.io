@@ -54,7 +54,7 @@ export const ui = {
   usedIn: { en: 'Used in', fr: 'Utilisé dans' },
   skillsDomains: { en: 'Skill domains', fr: 'Domaines de compétences' },
 
-  projectsTitle: { en: 'Featured projects', fr: 'Projets phares' },
+  projectsTitle: { en: 'My Projects', fr: 'Mes projets' },
   projectsIntro: {
     en: 'A selection of academic and professional work, each presented as a short case study.',
     fr: 'Une sélection de travaux académiques et professionnels, chacun présenté comme une courte étude de cas.',
