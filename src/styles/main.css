@@ -347,38 +347,47 @@ dialog.sheet[open] { animation: rise .35s var(--ease); }
 
 /* ─── Contact ─────────────────────────────────────────────── */
 .contact { background: linear-gradient(180deg, var(--bg-soft), var(--panel)); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.contact h2 { font-size: clamp(34px, 5vw, 52px); }
-.contact-lead { font-size: 18px; color: var(--ink-2); margin-top: 16px; max-width: 42ch; }
-.direct { margin-top: 28px; display: grid; gap: 10px; }
+.contact.section { padding-block: clamp(48px, 6vw, 80px); }
+/* Both columns share one height: the form starts and ends with the contact block. */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4.5vw, 56px); align-items: stretch; }
+.contact h2 { font-size: clamp(34px, 4.6vw, 50px); }
+.contact-lead { font-size: 17px; color: var(--ink-2); margin-top: 14px; max-width: 42ch; }
+.direct { margin-top: 24px; display: grid; gap: 9px; }
 .direct h3 { font-size: 15px; font-family: var(--font-body); color: var(--mute); font-weight: 600; }
-.direct a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; transition: border-color .2s, color .2s; }
+.direct a { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; transition: border-color .2s, color .2s; }
 .direct a:hover { border-color: var(--accent); color: var(--accent); }
 .direct a svg { flex: none; color: var(--accent); }
-.form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3.5vw, 36px); box-shadow: var(--shadow); display: grid; gap: 16px; }
-.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form { --fgap: 12px; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(18px, 2.6vw, 28px); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: var(--fgap); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fgap) 14px; }
 @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
-.field { display: grid; gap: 6px; }
-.field label { font-weight: 600; font-size: 14.5px; }
+.field { display: grid; gap: 5px; align-content: start; }
+.field label { font-weight: 600; font-size: 14px; }
 .field label small { font-weight: 400; color: var(--mute); }
 .field input, .field select, .field textarea {
-  width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--line-strong);
+  width: 100%; min-height: 42px; padding: 8px 13px; border-radius: 10px; border: 1.5px solid var(--line-strong);
   background: var(--bg); font-size: 16px; transition: border-color .2s, box-shadow .2s;
 }
-.field textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+/* The message box takes whatever height the left column leaves, never less than ~4 lines. */
+.field--message { flex: 1 1 auto; grid-template-rows: auto 1fr auto; }
+.field textarea { min-height: 112px; height: 100%; resize: vertical; line-height: 1.5; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
 .field [aria-invalid='true'] { border-color: var(--err); }
-.field .err { color: var(--err); font-size: 13.5px; }
+.field .err { color: var(--err); font-size: 13px; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.alert { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; font-size: 15px; }
+.alert { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 12px; font-size: 14.5px; }
 .alert svg { flex: none; margin-top: 2px; }
 .alert--ok { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
 .alert--err { background: color-mix(in srgb, var(--err) 10%, transparent); color: var(--err); }
 .alert--info { background: var(--bg-soft); color: var(--ink-2); border: 1px solid var(--line); }
 .alert a { font-weight: 600; }
-.form-foot { display: grid; gap: 12px; justify-items: start; }
+/* The live region stays in the DOM for screen readers but takes no room while empty. */
+.form-live:empty { margin-top: calc(-1 * var(--fgap)); }
+.form-foot { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; padding-top: 2px; }
+.form-foot .btn { flex: none; min-height: 46px; }
+.form-foot .note { flex: 1 1 220px; font-size: 13px; line-height: 1.45; }
 .spin { animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+@media (min-width: 861px) { .field input, .field select, .field textarea { font-size: 15px; } }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
 /* ─── Footer ──────────────────────────────────────────────── */

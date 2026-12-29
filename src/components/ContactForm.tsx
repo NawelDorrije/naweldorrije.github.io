@@ -93,7 +93,7 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
   const sending = status === 'sending';
 
   const field = (k: keyof Values, label: UIKey, input: React.ReactNode, optional = false) => (
-    <div className="field">
+    <div className={`field field--${k}`}>
       <label htmlFor={`f-${k}`}>
         {t(label)} {optional && <small>({t('formOptional')})</small>}
       </label>
@@ -139,14 +139,14 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
         )}
       </div>
       {field('subject', 'formSubject', <input {...a11y('subject')} type="text" required />)}
-      {field('message', 'formMessage', <textarea {...a11y('message')} rows={6} required />)}
+      {field('message', 'formMessage', <textarea {...a11y('message')} rows={4} required />)}
 
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-website">Website</label>
         <input id="f-website" ref={honeypot} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div aria-live="polite">
+      <div className="form-live" aria-live="polite">
         {status === 'sent' && (
           <p className="alert alert--ok" role="status"><CheckCircle2 size={18} aria-hidden="true" />{t('formSuccess')}</p>
         )}
