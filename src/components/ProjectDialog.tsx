@@ -60,7 +60,8 @@ export function ProjectDialog({ id, onClose }: { id: string | null; onClose: () 
             <section>
               <h3>{t('caseArchitecture')}</h3>
               <div className="diagram"><Diagram lang={lang} /></div>
-              <p className="note" style={{ marginTop: 8 }}>{t('caseDiagramNote')}</p>
+              <p className="note diagram-hint" style={{ marginTop: 6 }}>{t('caseDiagramSwipe')}</p>
+              <p className="note" style={{ marginTop: 6 }}>{t('caseDiagramNote')}</p>
             </section>
           )}
 

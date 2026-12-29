@@ -3,7 +3,11 @@ import { X } from 'lucide-react';
 
 type Props = { open: boolean; onClose: () => void; labelledBy: string; closeLabel: string; header: ReactNode; children: ReactNode };
 
-/** Accessible modal built on the native <dialog>: focus trap, Esc and backdrop close come for free. */
+/**
+ * Accessible modal built on the native <dialog>: focus trap, Esc, backdrop click
+ * and focus return come for free. The header (with the close button) stays
+ * fixed; only the body scrolls.
+ */
 export function Sheet({ open, onClose, labelledBy, closeLabel, header, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -17,6 +21,18 @@ export function Sheet({ open, onClose, labelledBy, closeLabel, header, children 
       if (typeof d.close === 'function') d.close();
       else d.removeAttribute('open');
     }
+  }, [open]);
+
+  // Keep the page behind still while the dialog is open (no layout shift from the scrollbar).
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+    root.classList.add('modal-open');
+    return () => {
+      root.classList.remove('modal-open');
+      root.style.removeProperty('--sbw');
+    };
   }, [open]);
 
   return (

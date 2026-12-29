@@ -265,20 +265,27 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ─── Dialog (case study & privacy) ───────────────────────── */
 dialog.sheet {
-  width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line);
+  --gutter: clamp(10px, 4vh, 48px);
+  width: min(860px, calc(100vw - 2 * clamp(10px, 4vw, 48px)));
+  max-width: none; max-height: min(880px, calc(100dvh - 2 * var(--gutter)));
+  margin: auto; inset: 0; padding: 0; border: 1px solid var(--line);
   border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden;
 }
 dialog.sheet::backdrop { background: rgb(4 12 25 / 0.55); backdrop-filter: blur(3px); }
-dialog.sheet[open] { animation: rise .35s var(--ease); }
-@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.985); } }
-.sheet-scroll { max-height: calc(100dvh - 26px); overflow-y: auto; overscroll-behavior: contain; }
-.sheet-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 24px clamp(20px, 4vw, 36px) 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.sheet-head h2 { font-size: clamp(22px, 3vw, 30px); }
-.sheet-head p { color: var(--accent); font-weight: 600; margin-top: 6px; }
-.sheet-head small { display: block; color: var(--mute); margin-top: 2px; font-size: 14px; }
-.sheet-body { padding: 24px clamp(20px, 4vw, 36px) 32px; display: grid; gap: 28px; }
-.sheet-body h3 { font-size: 17px; margin-bottom: 10px; font-family: var(--font-display); }
-.sheet-body p { color: var(--ink-2); }
+dialog.sheet[open] { display: flex; flex-direction: column; animation: rise .3s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+/* Header stays put (close button always visible); only the body scrolls. */
+.sheet-scroll { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.sheet-head { flex: none; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; padding: 18px clamp(18px, 3.4vw, 30px) 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.sheet-head > div { min-width: 0; }
+.sheet-head h2 { font-size: clamp(19px, 2.3vw, 25px); line-height: 1.2; overflow-wrap: anywhere; }
+.sheet-head p { color: var(--accent); font-weight: 600; margin-top: 4px; font-size: 15px; }
+.sheet-head small { display: block; color: var(--mute); margin-top: 1px; font-size: 13.5px; }
+.sheet-head .icon-btn { flex: none; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-gutter: stable; padding: 18px clamp(18px, 3.4vw, 30px) 24px; display: grid; gap: 22px; align-content: start; }
+.sheet-body h3 { font-size: 16px; margin-bottom: 8px; font-family: var(--font-display); }
+.sheet-body p, .sheet-body li { color: var(--ink-2); font-size: 15.5px; overflow-wrap: anywhere; }
+.sheet-body .ticks { gap: 6px; }
 .ticks { list-style: none; display: grid; gap: 8px; }
 .ticks li { position: relative; padding-left: 26px; color: var(--ink-2); }
 .ticks li::before { content: ''; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--accent); }
@@ -290,8 +297,13 @@ dialog.sheet[open] { animation: rise .35s var(--ease); }
 .stack-item { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); font-size: 14px; font-weight: 500; }
 .evidence { display: grid; gap: 14px; }
 .evidence h4 { font: 600 13px var(--font-mono); color: var(--mute); margin-bottom: 8px; letter-spacing: 0; }
-.diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); padding: 12px; overflow-x: auto; }
-.diagram svg { min-width: 560px; width: 100%; height: auto; }
+.diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); padding: 10px; overflow-x: auto; overscroll-behavior-x: contain; }
+.diagram svg { display: block; min-width: 520px; width: 100%; max-width: 680px; height: auto; margin-inline: auto; }
+.diagram-hint { display: none; }
+@media (max-width: 600px) { .diagram-hint { display: block; } }
+/* Lock the page behind an open dialog (set by Sheet). */
+html.modal-open { overflow: hidden; }
+html.modal-open body { padding-right: var(--sbw, 0px); }
 
 /* Diagram primitives (shared by all architecture SVGs) */
 .dg text { font-family: var(--font-body); fill: var(--ink); font-size: 13px; }

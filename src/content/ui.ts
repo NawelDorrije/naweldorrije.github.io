@@ -68,6 +68,7 @@ export const ui = {
   caseContext: { en: 'Context & goal', fr: 'Contexte et objectif' },
   caseSolution: { en: 'Solution', fr: 'Solution' },
   caseArchitecture: { en: 'Simplified architecture', fr: 'Architecture simplifiée' },
+  caseDiagramSwipe: { en: '↔ Swipe sideways to see the whole diagram.', fr: '↔ Faites glisser horizontalement pour voir tout le schéma.' },
   caseDiagramNote: {
     en: 'Illustrative diagram — generic names, no real addresses.',
     fr: 'Schéma illustratif — noms génériques, aucune adresse réelle.',
