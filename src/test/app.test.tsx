@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { I18nProvider } from '../i18n/I18nProvider';
@@ -89,6 +89,21 @@ describe('portfolio', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('My contributions');
     // The repository link stays reachable from every tab.
     expect(screen.getByRole('link', { name: /View on GitHub/ })).toBeInTheDocument();
+  });
+
+  it('explains each diagram component on focus and on click', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: /View case study — CI\/CD Pipeline/ }));
+    await user.click(await screen.findByRole('tab', { name: 'Architecture' }));
+    const panel = screen.getByRole('tabpanel');
+    expect(panel).toHaveTextContent('Hover, tap or tab to a component');
+    const build = within(panel).getByRole('button', { name: /^Build images — / });
+    act(() => build.focus());
+    expect(panel).toHaveTextContent('builds the backend and frontend Docker images');
+    await user.click(build);
+    expect(build).toHaveAttribute('aria-pressed', 'true');
+    expect(within(panel).getByRole('button', { name: /Show the flow/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('shows skill usages that open the matching case study', async () => {

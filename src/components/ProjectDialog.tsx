@@ -86,7 +86,7 @@ function CaseBody({ p, tab }: { p: Project; tab: Tab }) {
         {Diagram && (
           <section>
             <h3>{t('caseArchitecture')}</h3>
-            <div className="diagram"><Diagram lang={lang} /></div>
+            <Diagram lang={lang} />
             <p className="note diagram-hint">{t('caseDiagramSwipe')}</p>
             <p className="note diagram-note">{t('caseDiagramNote')}</p>
           </section>

@@ -349,6 +349,24 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 .dg .dot { fill: var(--accent); }
 .dg .arrow { fill: var(--mute); }
 .dg .arrow-acc { fill: var(--accent); }
+/* Interactive components: explained on hover / tap / focus; the others fade back. */
+.dg .node { cursor: pointer; outline: none; }
+.dg .node, .dg .is-dim { transition: opacity .25s var(--ease); }
+.dg .is-dim { opacity: .42; }
+.dg .node rect, .dg .node circle { transition: fill .2s var(--ease), stroke .2s var(--ease), stroke-width .2s var(--ease); }
+.dg .node:hover rect, .dg .node.is-on rect, .dg .node.is-on circle { stroke: var(--accent); stroke-width: 2.2; fill: var(--accent-soft); }
+.dg .node:focus-visible rect, .dg .node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+/* Guided tour: the main flow lines run while it plays. */
+.dg.is-playing .ln-acc { stroke-dasharray: 7 5; animation: dg-flow .9s linear infinite; }
+@keyframes dg-flow { to { stroke-dashoffset: -12; } }
+.dg-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; margin-top: 10px; }
+.dg-caption { flex: 1 1 auto; min-height: 3.1em; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.dg-caption strong { color: var(--ink); font-weight: 600; }
+.dg-hint { color: var(--mute); }
+.dg-step { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 500 12px/1.6 var(--font-mono); }
+.dg-play { flex: none; }
+.dg-play[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) { .dg-bar { flex-direction: column-reverse; } }
 
 /* ─── Experience pipeline ────────────────────────────────────
    The spine continues the section node (same x as .kicker::before). */
