@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  Public CV — source of public/cv/Nawel-Dorrije-CV.pdf (rendered by `npm run render`).
+  Public version: no phone number, no school e-mail address. Edit this file, then re-render.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CV — Nawel Dorrije</title>
+    <style>
+      @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @page { size: A4; margin: 0; }
+      :root { --night: #0b1f3a; --royal: #2b59c3; --mute: #5b6b80; --rule: #c6ddf2; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { font-family: 'Inter', system-ui, sans-serif; color: #1c2a3d; font-size: 8.75pt; line-height: 1.36;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar { height: 7px; background: linear-gradient(var(--night) 0 60%, var(--royal) 60%); }
+      .page { padding: 8mm 13mm 6mm; }
+      h1 { font-size: 23pt; letter-spacing: .02em; margin: 0; color: var(--night); font-weight: 800; line-height: 1.1; }
+      .title { color: var(--royal); font-weight: 650; font-size: 11pt; margin: 2px 0 5px; }
+      .contact { color: var(--mute); font-size: 8.4pt; }
+      .contact span + span::before { content: '|'; color: var(--royal); margin: 0 7px; }
+      .contact a { color: inherit; text-decoration: none; }
+      header { border-bottom: 2px solid var(--night); padding-bottom: 7px; margin-bottom: 6px; }
+      h2 { font-size: 9.8pt; color: var(--night); margin: 7px 0 3px; padding-bottom: 2px; border-bottom: 1px solid var(--rule);
+        text-transform: uppercase; letter-spacing: .02em; font-weight: 750; }
+      p { margin: 0; }
+      .skills div { margin: 0.5px 0; }
+      b { color: var(--night); font-weight: 650; }
+      .item { margin-top: 3px; break-inside: avoid; }
+      .item > .head b { color: var(--night); }
+      .org { color: var(--royal); }
+      .when { color: var(--mute); }
+      .when::before { content: '|'; color: #b7c4d4; margin: 0 6px; }
+      ul { margin: 1px 0 0; padding: 0; list-style: none; }
+      li { position: relative; padding-left: 14px; }
+      li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 5px; height: 5px; background: var(--royal); }
+      .tag { color: var(--mute); font-weight: 500; }
+      .inline span + span::before { content: '|'; color: #b7c4d4; margin: 0 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="bar"></div>
+    <div class="page">
+      <header>
+        <h1>NAWEL DORRIJE</h1>
+        <div class="title">Élève ingénieure Cloud Computing | Cloud Engineer · DevOps · DevSecOps</div>
+        <div class="contact">
+          <span><a href="mailto:dorrijenawel@gmail.com">dorrijenawel@gmail.com</a></span><span>Tunis, Tunisie</span><span>Stage PFE de 6 mois à partir de janvier 2027</span>
+        </div>
+        <div class="contact">
+          <span><a href="https://naweldorrije.github.io">naweldorrije.github.io</a></span><span><a href="https://github.com/NawelDorrije">github.com/NawelDorrije</a></span><span><a href="https://www.linkedin.com/in/dorrije-nawel/">linkedin.com/in/dorrije-nawel</a></span>
+        </div>
+      </header>
+
+      <h2>Profil</h2>
+      <p>Élève ingénieure en 5<sup>e</sup> année à ESPRIT, spécialisée en Cloud Computing (ARCTIC), avec une double compétence
+        infrastructure et développement full stack. Expérience pratique en automatisation d’infrastructures cloud avec Terraform et
+        Ansible, conteneurisation et orchestration avec Docker, Kubernetes et Helm, CI/CD avec GitHub Actions et SonarQube, et
+        monitoring avec Prometheus et Grafana. Attachée à la sécurité, à la haute disponibilité et aux déploiements reproductibles.</p>
+
+      <h2>Compétences techniques</h2>
+      <div class="skills">
+        <div><b>Cloud et systèmes :</b> OpenStack, AWS, Linux, cloud privé, haute disponibilité, failover, failback</div>
+        <div><b>Infrastructure as Code et automatisation :</b> Terraform, Ansible</div>
+        <div><b>CI/CD :</b> GitHub Actions, Gitea Actions, Git, GitHub, Bitbucket</div>
+        <div><b>Conteneurisation et orchestration :</b> Docker, Kubernetes, Helm</div>
+        <div><b>Monitoring et observabilité :</b> Prometheus, Grafana</div>
+        <div><b>DevSecOps et sécurité :</b> SonarQube, Keycloak, bastion SSH, ProxyJump, reverse proxy Nginx</div>
+        <div><b>Développement full stack :</b> Python, Java, Spring Boot, microservices, Node.js, Express.js, API REST, Angular, React, TypeScript</div>
+        <div><b>Bases de données et data :</b> MySQL, SQL, PL/SQL, Firebase, Power BI</div>
+      </div>
+
+      <h2>Expérience professionnelle</h2>
+      <div class="item">
+        <div class="head"><b>Stagiaire DevOps / Cloud Engineer</b> — <span class="org">RIF Tunisie, à distance</span><span class="when">Juil. 2026 – Août 2026</span></div>
+        <ul>
+          <li>Automatisé le provisionnement d’une infrastructure cloud OpenStack avec Terraform, versionnée et reproductible.</li>
+          <li>Automatisé la configuration des VM et des services avec Ansible.</li>
+          <li>Sécurisé et centralisé les accès SSH via un bastion (ProxyJump), en limitant l’usage des Floating IPs.</li>
+          <li>Contribué, en équipe, à la mise en place d’un reverse proxy Nginx pour exposer des applications hébergées sur des VM privées.</li>
+          <li>Conçu une architecture haute disponibilité Primary/Backup avec failover et failback automatisés.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="head"><b>Stagiaire développeuse full stack</b> — <span class="org">Komutel Tunisie, Tunis</span><span class="when">Juil. 2025 – Août 2025</span></div>
+        <ul>
+          <li>Développé une application de gestion des absences RH avec React.js, Node.js et Express.js.</li>
+          <li>Conçu et intégré une API REST et des tableaux de bord KPI, selon la méthode Agile / Scrum.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="head"><b>Stage de fin d’études (Licence)</b> <span class="tag">· en binôme</span> — <span class="org">Createch, Bardo, Tunis</span><span class="when">Févr. 2024 – Mai 2024</span></div>
+        <ul>
+          <li>Développé en binôme une plateforme de gestion de projet en architecture microservices avec Spring Boot et Angular.</li>
+          <li>Sécurisé l’authentification et les accès avec Keycloak et réalisé des tableaux de bord Power BI.</li>
+        </ul>
+      </div>
+
+      <h2>Projets académiques</h2>
+      <div class="item">
+        <div class="head"><b>Infrastructure cloud privée et déploiement full stack</b> <span class="tag">· projet d’équipe</span> — <span class="org">ESPRIT, Tunis</span><span class="when">Oct. 2025 – Juin 2026</span></div>
+        <ul>
+          <li>Conçu et déployé un cloud privé OpenStack : réseaux virtuels et gestion des instances.</li>
+          <li>Conteneurisé et déployé une application Angular – Spring Boot sur Kubernetes avec Helm, automatisée avec Ansible.</li>
+          <li>Mis en place une stack de monitoring Prometheus et Grafana avec tableaux de bord en temps réel.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="head"><b>StuDar : plateforme web et desktop pour étudiants</b> — <span class="org">ESPRIT, Tunis</span><span class="when">Oct. 2024 – Mai 2025</span></div>
+        <ul><li>Développé une plateforme de logements, mobilier et transports avec prise de rendez-vous, en Symfony et JavaFX.</li></ul>
+      </div>
+      <div class="item">
+        <div class="head"><b>Site e-commerce</b> — <span class="org">ESSECT, Tunis</span><span class="when">Déc. 2023 – Févr. 2024</span></div>
+        <ul><li>Développé une plateforme e-commerce avec React et Firebase.</li></ul>
+      </div>
+
+      <h2>Formation</h2>
+      <div><b>Cycle ingénieur en informatique, option Cloud Computing (ARCTIC)</b> — <span class="org">ESPRIT, Tunis</span><span class="when">2024 – aujourd’hui</span></div>
+      <div><b>Licence en informatique appliquée à la gestion</b> — <span class="org">ESSECT, Tunis</span><span class="when">2020 – 2024</span></div>
+      <div><b>Baccalauréat Économie et Gestion</b> — <span class="org">Lycée Farhat Hached, Makthar</span><span class="when">2019 – 2020</span></div>
+
+      <h2>Certifications</h2>
+      <div><b>AWS Academy Graduate – Cloud Security Foundations (Training Badge)</b> — <span class="org">AWS Academy</span><span class="when">Nov. 2026</span></div>
+      <div><b>AWS Academy Graduate – Cloud Operations (Training Badge)</b> — <span class="org">AWS Academy</span><span class="when">Oct. 2026</span></div>
+      <div><b>Getting Started with Large Language Models</b> — <span class="org">IBM</span><span class="when">Juil. 2026</span></div>
+      <div><b>Certification React</b> — <span class="org">Udemy</span><span class="when">Août 2023</span></div>
+
+      <h2>Langues</h2>
+      <div class="inline"><span>Arabe (maternelle)</span><span>Français (intermédiaire)</span><span>Anglais (intermédiaire)</span></div>
+
+      <h2>Centres d’intérêt</h2>
+      <p>Sport, cinéma</p>
+    </div>
+  </body>
+</html>
