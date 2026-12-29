@@ -4,7 +4,9 @@ import { useI18n } from '../i18n/useI18n';
 import { site } from '../config/site';
 import type { UIKey } from '../content/ui';
 import { track } from '../lib/analytics';
-import { EMPTY, LIMITS, validate, type Errors, type Values } from '../lib/contact';
+import { EMPTY, LIMITS, TYPES, buildSubject, validate, type Errors, type OpportunityType, type Values } from '../lib/contact';
+
+const TYPE_LABEL: Record<OpportunityType, UIKey> = { pfe: 'typePfe', job: 'typeJob', collaboration: 'typeCollab', other: 'typeOther' };
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -12,7 +14,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 const TIMEOUT_MS = 15000;
 
 type FormspreeError = { field?: string; code?: string };
-
 
 export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }: { formspreeId?: string; minFillMs?: number }) {
   const { t } = useI18n();
@@ -57,13 +58,11 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
         signal: controller.signal,
         body: JSON.stringify({
           name: values.name.trim(),
-          company: values.company.trim(),
           email: values.email.trim(),
           opportunity: values.type,
-          subject: values.subject.trim(),
           message: values.message.trim(),
-          // Subject line of the email I receive, and the address "Reply" answers to.
-          _subject: `[Portfolio] ${values.subject.trim()}`,
+          // Subject generated from the form, and the address "Reply" answers to.
+          _subject: buildSubject(values),
           _replyto: values.email.trim(),
           // Formspree's own honeypot check (always empty for humans).
           _gotcha: '',
@@ -92,11 +91,9 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
 
   const sending = status === 'sending';
 
-  const field = (k: keyof Values, label: UIKey, input: React.ReactNode, optional = false) => (
+  const field = (k: keyof Values, label: UIKey, input: React.ReactNode) => (
     <div className={`field field--${k}`}>
-      <label htmlFor={`f-${k}`}>
-        {t(label)} {optional && <small>({t('formOptional')})</small>}
-      </label>
+      <label htmlFor={`f-${k}`}>{t(label)}</label>
       {input}
       {errors[k] && <span className="err" id={`e-${k}`}>{t(errors[k]!)}</span>}
     </div>
@@ -123,22 +120,19 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
       )}
       <div className="row2">
         {field('name', 'formName', <input {...a11y('name')} type="text" autoComplete="name" required />)}
-        {field('company', 'formCompany', <input {...a11y('company')} type="text" autoComplete="organization" />, true)}
-      </div>
-      <div className="row2">
         {field('email', 'formEmail', <input {...a11y('email')} type="email" autoComplete="email" inputMode="email" required />)}
-        {field(
-          'type',
-          'formType',
-          <select {...a11y('type')} disabled={sending}>
-            <option value="pfe">{t('typePfe')}</option>
-            <option value="job">{t('typeJob')}</option>
-            <option value="collaboration">{t('typeCollab')}</option>
-            <option value="other">{t('typeOther')}</option>
-          </select>,
-        )}
       </div>
-      {field('subject', 'formSubject', <input {...a11y('subject')} type="text" required />)}
+      <fieldset className="field field--type" disabled={sending}>
+        <legend>{t('formType')}</legend>
+        <div className="seg">
+          {TYPES.map((k) => (
+            <label key={k} className="seg-opt">
+              <input type="radio" name="type" value={k} checked={values.type === k} onChange={set('type')} />
+              <span>{t(TYPE_LABEL[k])}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       {field('message', 'formMessage', <textarea {...a11y('message')} rows={4} required />)}
 
       <div className="hp" aria-hidden="true">

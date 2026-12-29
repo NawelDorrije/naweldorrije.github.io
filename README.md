@@ -114,7 +114,7 @@ One-time checks in the Formspree dashboard (form `xaejvaar`):
 4. *(Optional, if available on your plan)* restrict allowed domains to `naweldorrije.github.io`.
 5. The very first submission triggers a Formspree confirmation e-mail: click the link in it to activate the form, then send a test message from the site.
 
-Each message arrives with the subject `[Portfolio] <subject>` and its **Reply-To** set to the visitor's address, so *Reply* in Gmail answers them directly. The free plan accepts 50 submissions per month.
+The form has four fields (name, email, opportunity type, message). Each message arrives with a generated subject such as `[Portfolio] PFE Internship — Ada Recruiter` and its **Reply-To** set to the visitor's address, so *Reply* in Gmail answers them directly. The free plan accepts 50 submissions per month.
 
 Behaviour: field validation (required fields, e-mail format, minimum and maximum length), a loading state that blocks double submission, a 15 s network timeout, a success message with field reset, an error message with the direct e-mail as fallback, all in English and French.
 

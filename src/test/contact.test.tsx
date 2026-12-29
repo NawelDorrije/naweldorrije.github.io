@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ContactForm } from '../components/ContactForm';
 import { I18nProvider } from '../i18n/I18nProvider';
-import { validate, EMPTY } from '../lib/contact';
+import { validate, buildSubject, EMPTY } from '../lib/contact';
 
 const setup = (props: Parameters<typeof ContactForm>[0] = {}) =>
   render(
@@ -14,20 +14,25 @@ const setup = (props: Parameters<typeof ContactForm>[0] = {}) =>
 
 async function fill(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText('Full name'), 'Ada Recruiter');
-  await user.type(screen.getByLabelText(/^Company/), 'Cloud Corp');
-  await user.type(screen.getByLabelText('Professional email'), 'ada@cloudcorp.example');
-  await user.selectOptions(screen.getByLabelText('Opportunity type'), 'job');
-  await user.type(screen.getByLabelText('Subject'), 'Cloud internship');
+  await user.type(screen.getByLabelText('Email'), 'ada@cloudcorp.example');
+  await user.click(screen.getByRole('radio', { name: 'Job Opportunity' }));
   await user.type(screen.getByLabelText('Message'), 'Hello Nawel, we would like to talk about a PFE position.');
 }
 
 afterEach(() => vi.restoreAllMocks());
 
 describe('contact form validation', () => {
-  it('requires name, email, subject and a real message', () => {
-    expect(validate(EMPTY)).toMatchObject({ name: 'errRequired', email: 'errRequired', subject: 'errRequired', message: 'errRequired' });
-    expect(validate({ ...EMPTY, name: 'A', email: 'nope', subject: 'S', message: 'short' })).toMatchObject({ email: 'errEmail', message: 'errShort' });
-    expect(validate({ ...EMPTY, name: 'A', email: 'a@b.co', subject: 'S', message: 'x'.repeat(30) })).toEqual({});
+  it('requires name, email and a real message — four fields only', () => {
+    expect(Object.keys(EMPTY)).toEqual(['name', 'email', 'type', 'message']);
+    expect(validate(EMPTY)).toMatchObject({ name: 'errRequired', email: 'errRequired', message: 'errRequired' });
+    expect(validate({ ...EMPTY, name: 'A', email: 'nope', message: 'short' })).toMatchObject({ email: 'errEmail', message: 'errShort' });
+    expect(validate({ ...EMPTY, name: 'A', email: 'a@b.co', message: 'x'.repeat(30) })).toEqual({});
+    expect(validate({ ...EMPTY, name: 'A', email: 'a@b.co', type: 'spam', message: 'x'.repeat(30) })).toEqual({ type: 'errRequired' });
+  });
+
+  it('generates the email subject from the opportunity type and the name', () => {
+    expect(buildSubject({ ...EMPTY, name: '  Ada Recruiter ' })).toBe('[Portfolio] PFE Internship — Ada Recruiter');
+    expect(buildSubject({ ...EMPTY, name: 'Ada', type: 'job' })).toBe('[Portfolio] Job Opportunity — Ada');
   });
 });
 
@@ -44,7 +49,7 @@ describe('contact form', () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     setup({ formspreeId: 'testform' });
-    await user.type(screen.getByLabelText('Professional email'), 'not-an-email');
+    await user.type(screen.getByLabelText('Email'), 'not-an-email');
     await user.click(screen.getByRole('button', { name: /Send message/ }));
     expect(screen.getAllByText('This field is required.').length).toBeGreaterThan(0);
     expect(screen.getByText('Please enter a valid email address.')).toBeInTheDocument();
@@ -63,7 +68,9 @@ describe('contact form', () => {
     const [url, init] = fetchSpy.mock.calls[0]!;
     expect(url).toBe('https://formspree.io/f/testform');
     const body = JSON.parse(String((init as RequestInit).body));
-    expect(body).toMatchObject({ name: 'Ada Recruiter', company: 'Cloud Corp', email: 'ada@cloudcorp.example', opportunity: 'job', subject: 'Cloud internship' });
+    expect(body).toMatchObject({ name: 'Ada Recruiter', email: 'ada@cloudcorp.example', opportunity: 'job' });
+    expect(body).not.toHaveProperty('company');
+    expect(body).not.toHaveProperty('subject');
     expect(screen.getByLabelText('Full name')).toHaveValue('');
   });
 
@@ -94,7 +101,7 @@ describe('contact form', () => {
     resolve(new Response('{"ok":true}', { status: 200 }));
     expect(await screen.findByRole('status')).toHaveTextContent('your message has been sent');
     const body = JSON.parse(String((fetchSpy.mock.calls[0]![1] as RequestInit).body));
-    expect(body).toMatchObject({ _replyto: 'ada@cloudcorp.example', _gotcha: '', _subject: '[Portfolio] Cloud internship' });
+    expect(body).toMatchObject({ _replyto: 'ada@cloudcorp.example', _gotcha: '', _subject: '[Portfolio] Job Opportunity — Ada Recruiter' });
   });
 
   it('maps a Formspree email rejection to the email field', async () => {
@@ -106,7 +113,7 @@ describe('contact form', () => {
     await fill(user);
     await user.click(screen.getByRole('button', { name: /Send message/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent('could not be sent');
-    expect(screen.getByLabelText('Professional email')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('shows the French messages when the language is French', async () => {
