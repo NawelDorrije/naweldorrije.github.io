@@ -119,9 +119,8 @@ export const ui = {
     fr: 'Cours avec examen final, délivrés par The Hashgraph Association — et non par Hedera Hashgraph, LLC.',
   },
   credCourse: { en: 'Online course certificates', fr: 'Certificats de cours en ligne' },
-  verifyCertificate: { en: 'Verify certificate', fr: 'Vérifier le certificat' },
   credParticipation: { en: 'Participation badges', fr: 'Badges de participation' },
-  verify: { en: 'Verify Credential', fr: 'Vérifier le certificat' },
+  verify: { en: 'Verify credential', fr: 'Vérifier le certificat' },
   issuedBy: { en: 'Issued by', fr: 'Délivré par' },
 
   contactTitle: { en: "Let's work together", fr: 'Travaillons ensemble' },

@@ -133,7 +133,7 @@ describe('portfolio', () => {
 
   it('lists certifications with verification links', () => {
     renderApp();
-    const links = screen.getAllByRole('link', { name: /Verify Credential/ });
+    const links = screen.getAllByRole('link', { name: /Verify credential/ });
     expect(links.length).toBeGreaterThanOrEqual(5);
     links.forEach((a) => expect(a).toHaveAttribute('target', '_blank'));
   });
@@ -148,8 +148,11 @@ describe('portfolio', () => {
     expect(within(section).getByRole('heading', { level: 4, name: 'Cloud Operations' })).toBeInTheDocument();
     expect(within(section).getByRole('link', { name: /AWS Academy Graduate – Cloud Operations – Training Badge/ })).toHaveAttribute('href', expect.stringContaining('credly.com'));
     // Hedera: issued by The Hashgraph Association, each with its own verification link.
-    const hcda = within(section).getByRole('link', { name: /Verify certificate.*Hedera Certified Developer Associate HCDA/ });
+    const hcda = within(section).getByRole('link', { name: /Verify credential.*Hedera Certified Developer Associate HCDA/ });
     expect(hcda).toHaveAttribute('href', expect.stringMatching(/^https:\/\/certs\.hashgraphdev\.com\//));
-    expect(within(section).getAllByRole('link', { name: /^Verify certificate/ })).toHaveLength(3);
+    const verify = within(section).getAllByRole('link', { name: /^Verify credential/ });
+    expect(verify.filter((a) => a.getAttribute('href')!.startsWith('https://certs.hashgraphdev.com/'))).toHaveLength(3);
+    // One wording for every credential, whatever its kind.
+    expect(section.querySelectorAll('a.verify')).toHaveLength(verify.length);
   });
 });

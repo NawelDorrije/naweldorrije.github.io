@@ -41,7 +41,7 @@ function CredentialCard({ c }: { c: Credential }) {
           <ul className="badge-tags" aria-label={t('caseSkills')}>{c.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
         )}
         <a className="verify" href={c.verifyUrl} target="_blank" rel="noopener noreferrer" onClick={() => track(`verify-${c.id}`)}>
-          {c.kind === 'completion' ? t('verifyCertificate') : t('verify')} <ExternalLink size={14} aria-hidden="true" />
+          {t('verify')} <ExternalLink size={14} aria-hidden="true" />
           <span className="sr-only">: {c.title}</span>
         </a>
       </div>
