@@ -41,11 +41,19 @@ describe('portfolio', () => {
 
   it('uses the light theme by default and toggles to dark', async () => {
     const user = userEvent.setup();
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
     renderApp();
     expect(document.documentElement.dataset.theme).toBe('light');
+    expect(meta.content).toBe('#ffffff');
     await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(meta.content).toBe('#071325');
     expect(localStorage.getItem('nd-theme')).toBe('dark');
+    await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+    expect(meta.content).toBe('#ffffff');
+    meta.remove();
   });
 
   it('filters projects by category', async () => {
