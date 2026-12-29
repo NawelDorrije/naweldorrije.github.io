@@ -1,0 +1,20 @@
+# dependencies & build output
+node_modules/
+dist/
+coverage/
+*.log
+
+# private source material — never commit (original CV with phone number, raw photo, presentations)
+resources/
+/*.pdf
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
