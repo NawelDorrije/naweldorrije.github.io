@@ -72,6 +72,25 @@ describe('portfolio', () => {
     expect(location.hash).toBe('#projects');
   });
 
+  it('organises a case study in three keyboard-accessible tabs', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: /View case study — CI\/CD Pipeline/ }));
+    const tabs = await screen.findAllByRole('tab');
+    expect(tabs.map((x) => x.textContent)).toEqual(['Overview', 'Architecture', 'Contributions']);
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Context & goal');
+    tabs[0]!.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Architecture' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Architecture' })).toHaveFocus();
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Simplified architecture');
+    await user.click(screen.getByRole('tab', { name: 'Contributions' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('My contributions');
+    // The repository link stays reachable from every tab.
+    expect(screen.getByRole('link', { name: /View on GitHub/ })).toBeInTheDocument();
+  });
+
   it('shows skill usages that open the matching case study', async () => {
     const user = userEvent.setup();
     renderApp();

@@ -1,14 +1,19 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 
-type Props = { open: boolean; onClose: () => void; labelledBy: string; closeLabel: string; header: ReactNode; children: ReactNode };
+type Props = {
+  open: boolean; onClose: () => void; labelledBy: string; closeLabel: string; header: ReactNode; children: ReactNode;
+  /** Extra content pinned under the header (e.g. tabs); stays visible while the body scrolls. */
+  toolbar?: ReactNode;
+  className?: string;
+};
 
 /**
  * Accessible modal built on the native <dialog>: focus trap, Esc, backdrop click
  * and focus return come for free. The header (with the close button) stays
  * fixed; only the body scrolls.
  */
-export function Sheet({ open, onClose, labelledBy, closeLabel, header, children }: Props) {
+export function Sheet({ open, onClose, labelledBy, closeLabel, header, children, toolbar, className }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -38,7 +43,7 @@ export function Sheet({ open, onClose, labelledBy, closeLabel, header, children 
   return (
     <dialog
       ref={ref}
-      className="sheet"
+      className={className ? `sheet ${className}` : 'sheet'}
       aria-labelledby={labelledBy}
       onClose={onClose}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
@@ -52,6 +57,7 @@ export function Sheet({ open, onClose, labelledBy, closeLabel, header, children 
               <X size={20} aria-hidden="true" />
             </button>
           </div>
+          {toolbar}
           <div className="sheet-body">{children}</div>
         </div>
       )}

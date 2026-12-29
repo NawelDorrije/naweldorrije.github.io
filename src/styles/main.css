@@ -49,6 +49,7 @@ ul, ol { margin: 0; padding: 0; }
 .btn--primary { --b-bg: var(--accent); --b-fg: var(--accent-ink); --b-bd: var(--accent); }
 .btn--primary:hover { --b-bg: var(--accent-hover); --b-bd: var(--accent-hover); color: var(--accent-ink); }
 .btn--ghost { --b-bd: transparent; padding-inline: 12px; }
+.btn--sm { min-height: 36px; padding: 6px 12px; gap: 7px; font-size: 14px; border-radius: 10px; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
@@ -277,11 +278,33 @@ dialog.sheet[open] { display: flex; flex-direction: column; animation: rise .3s 
 /* Header stays put (close button always visible); only the body scrolls. */
 .sheet-scroll { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
 .sheet-head { flex: none; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; padding: 18px clamp(18px, 3.4vw, 30px) 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.sheet--case .sheet-head { border-bottom: 0; padding-bottom: 10px; }
 .sheet-head > div { min-width: 0; }
 .sheet-head h2 { font-size: clamp(19px, 2.3vw, 25px); line-height: 1.2; overflow-wrap: anywhere; }
 .sheet-head p { color: var(--accent); font-weight: 600; margin-top: 4px; font-size: 15px; }
 .sheet-head small { display: block; color: var(--mute); margin-top: 1px; font-size: 13.5px; }
 .sheet-head .icon-btn { flex: none; }
+/* Case studies: fixed height so switching tabs never resizes the window. */
+dialog.sheet--case { height: min(760px, calc(100dvh - 2 * var(--gutter))); }
+.case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.case-meta small { margin: 0; }
+.repo-state { display: inline-flex; flex-wrap: wrap; white-space: nowrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--mute); }
+.case-tabs { flex: none; display: flex; gap: 4px; padding: 0 clamp(18px, 3.4vw, 30px); border-bottom: 1px solid var(--line); background: var(--surface); overflow-x: auto; scrollbar-width: none; }
+.case-tabs button { position: relative; flex: none; padding: 12px 12px 13px; border: 0; background: none; color: var(--mute); font: 600 14.5px var(--font-body); cursor: pointer; border-radius: 8px 8px 0 0; transition: color .2s var(--ease), background .2s var(--ease); }
+.case-tabs button:hover { color: var(--ink); background: var(--bg-soft); }
+.case-tabs button[aria-selected='true'] { color: var(--accent); }
+.case-tabs button[aria-selected='true']::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.case-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 600px) {
+  .case-tabs { padding-inline: 8px; gap: 0; }
+  .case-tabs button { flex: 1 1 auto; padding: 11px 6px 12px; font-size: 13.5px; }
+  .case-tabs button[aria-selected='true']::after { left: 6px; right: 6px; }
+}
+.case-panel { display: grid; gap: 22px; align-content: start; animation: fade-in .25s var(--ease); }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } }
+.sheet-body h3.sub { margin-top: 18px; }
+.sheet-body .callout + .ticks { margin-top: 12px; }
+.diagram-note { margin-top: 6px; }
 .sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-gutter: stable; padding: 18px clamp(18px, 3.4vw, 30px) 24px; display: grid; gap: 22px; align-content: start; }
 .sheet-body h3 { font-size: 16px; margin-bottom: 8px; font-family: var(--font-display); }
 .sheet-body p, .sheet-body li { color: var(--ink-2); font-size: 15.5px; overflow-wrap: anywhere; }
@@ -300,7 +323,7 @@ dialog.sheet[open] { display: flex; flex-direction: column; animation: rise .3s 
 .diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); padding: 10px; overflow-x: auto; overscroll-behavior-x: contain; }
 .diagram svg { display: block; min-width: 520px; width: 100%; max-width: 680px; height: auto; margin-inline: auto; }
 .diagram-hint { display: none; }
-@media (max-width: 600px) { .diagram-hint { display: block; } }
+@media (max-width: 600px) { .diagram-hint { display: block; margin-top: 6px; } }
 /* Lock the page behind an open dialog (set by Sheet). */
 html.modal-open { overflow: hidden; }
 html.modal-open body { padding-right: var(--sbw, 0px); }
