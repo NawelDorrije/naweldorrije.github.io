@@ -1,19 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
-import type { UIKey } from '../content/ui';
+import { sections } from '../content/nav';
 import { LogoMark } from './Logo';
 import type { Theme } from '../lib/theme';
-
-const sections: { id: string; key: UIKey }[] = [
-  { id: 'home', key: 'navHome' },
-  { id: 'about', key: 'navAbout' },
-  { id: 'skills', key: 'navSkills' },
-  { id: 'projects', key: 'navProjects' },
-  { id: 'experience', key: 'navExperience' },
-  { id: 'education', key: 'navEducation' },
-  { id: 'contact', key: 'navContact' },
-];
 
 export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
   const { t, lang, setLang } = useI18n();

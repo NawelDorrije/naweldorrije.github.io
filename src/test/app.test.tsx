@@ -116,6 +116,21 @@ describe('portfolio', () => {
     expect(await screen.findByRole('heading', { level: 2, name: 'Private Cloud Automation & High Availability' })).toBeInTheDocument();
   });
 
+  it('ends with a personal footer: role, signature, section links, contact and privacy', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const footer = document.querySelector('footer.footer') as HTMLElement;
+    expect(footer).toHaveTextContent('Cloud & DevOps Engineering');
+    expect(footer).toHaveTextContent('Building Reliable, Scalable & Automated Infrastructure.');
+    expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Nawel Dorrije`);
+    const nav = within(footer).getByRole('navigation', { name: 'Sections' });
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#about', '#skills', '#projects', '#experience', '#education', '#contact']);
+    expect(within(footer).getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
+    expect(within(footer).getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument();
+    await user.click(within(footer).getByRole('button', { name: 'Privacy' }));
+    expect(await screen.findByRole('heading', { name: 'Privacy notice' })).toBeInTheDocument();
+  });
+
   it('lists certifications with verification links', () => {
     renderApp();
     const links = screen.getAllByRole('link', { name: /Verify Credential/ });

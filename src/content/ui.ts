@@ -157,14 +157,14 @@ export const ui = {
 
   footerRights: { en: 'All rights reserved.', fr: 'Tous droits réservés.' },
   footerPrivacy: { en: 'Privacy', fr: 'Confidentialité' },
+  footerRole: { en: 'Cloud & DevOps Engineering', fr: 'Ingénierie Cloud & DevOps' },
+  footerNav: { en: 'Sections', fr: 'Sections' },
+  footerConnect: { en: 'Connect', fr: 'Me contacter' },
+  footerTop: { en: 'Back to top', fr: 'Retour en haut' },
   privacyTitle: { en: 'Privacy notice', fr: 'Confidentialité' },
   privacyBody: {
     en: 'This site does not use cookies or advertising trackers. Visits are counted with GoatCounter, a privacy-friendly analytics service that stores no personal data and does not identify visitors. Messages sent through the contact form are delivered by Formspree and used only to reply. Language and theme preferences are kept in your browser only.',
     fr: "Ce site n'utilise ni cookies ni traceurs publicitaires. Les visites sont comptées avec GoatCounter, un service de statistiques respectueux de la vie privée qui ne stocke aucune donnée personnelle et n'identifie pas les visiteurs. Les messages envoyés via le formulaire sont transmis par Formspree et servent uniquement à répondre. Les préférences de langue et de thème restent dans votre navigateur.",
-  },
-  builtWith: {
-    en: 'Built with React & TypeScript · deployed by GitHub Actions on GitHub Pages',
-    fr: 'Réalisé avec React & TypeScript · déployé par GitHub Actions sur GitHub Pages',
   },
 } satisfies Record<string, L>;
 
