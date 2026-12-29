@@ -107,4 +107,15 @@ describe('portfolio', () => {
     expect(links.length).toBeGreaterThanOrEqual(5);
     links.forEach((a) => expect(a).toHaveAttribute('target', '_blank'));
   });
+
+  it('separates training badges, course certificates and participation badges', () => {
+    renderApp();
+    const section = document.getElementById('education')!;
+    for (const name of ['Training badges', 'Online course certificates', 'Participation badges']) {
+      expect(within(section).getByRole('heading', { level: 3, name })).toBeInTheDocument();
+    }
+    // Short display titles, official titles kept for screen readers.
+    expect(within(section).getByRole('heading', { level: 4, name: 'Cloud Operations' })).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: /AWS Academy Graduate – Cloud Operations – Training Badge/ })).toHaveAttribute('href', expect.stringContaining('credly.com'));
+  });
 });

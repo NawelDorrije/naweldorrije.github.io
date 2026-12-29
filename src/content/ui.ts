@@ -109,6 +109,9 @@ export const ui = {
   educationTitle: { en: 'Education', fr: 'Formation' },
   certificationsTitle: { en: 'Certifications', fr: 'Certifications' },
   trainingTitle: { en: 'Training & achievements', fr: 'Formations et distinctions' },
+  credTraining: { en: 'Training badges', fr: 'Badges de formation' },
+  credCourse: { en: 'Online course certificates', fr: 'Certificats de cours en ligne' },
+  credParticipation: { en: 'Participation badges', fr: 'Badges de participation' },
   verify: { en: 'Verify Credential', fr: 'Vérifier le certificat' },
   issuedBy: { en: 'Issued by', fr: 'Délivré par' },
 

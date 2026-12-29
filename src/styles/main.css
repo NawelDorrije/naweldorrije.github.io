@@ -385,29 +385,40 @@ html.modal-open body { padding-right: var(--sbw, 0px); }
 @media (max-width: 640px) { .chips { gap: 5px; } .chip { font-size: 12.5px; padding: 3px 8px 3px 6px; gap: 5px; } .xp-card .ticks li { font-size: 15px; } }
 
 /* ─── Education & credentials ─────────────────────────────── */
-.edu { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-.edu h3.col { font-size: 20px; margin-bottom: 16px; }
-.schools { list-style: none; display: grid; }
-.schools li { padding: 16px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
-.schools li:first-child { border-top: 0; padding-top: 0; }
-.schools b { font: 700 18px var(--font-display); }
-.schools .when { font: 500 13px var(--font-mono); color: var(--accent); }
-.schools p { color: var(--ink-2); }
-.creds { display: grid; gap: 14px; }
-.cred { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; padding: 18px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
-.cred img { width: 84px; height: 84px; object-fit: contain; }
-.cred .ph { width: 84px; height: 84px; border-radius: 16px; display: grid; place-items: center; background: var(--panel); color: var(--accent); }
-.cred h4 { font: 600 16px/1.3 var(--font-display); letter-spacing: -0.01em; }
-.cred .meta { color: var(--mute); font-size: 14px; margin-top: 2px; }
-.cred .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.cred .tags span { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); }
+/* ─── Education & credentials: two balanced columns ───────── */
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 56px); align-items: start; }
+.edu-col { display: grid; gap: clamp(24px, 3vw, 32px); }
+.col-sub { display: flex; align-items: center; gap: 8px; font: 600 13px var(--font-mono); letter-spacing: .03em; text-transform: uppercase; color: var(--mute); margin-bottom: 14px; }
+.col-sub svg { color: var(--accent); }
+/* schools: a short path, its spine continuing the topology */
+.schools { list-style: none; position: relative; display: grid; gap: 18px; }
+.schools::before { content: ''; position: absolute; left: 17.5px; top: 36px; bottom: 36px; width: 1px; background: var(--line-strong); }
+.schools li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.schools li > div { display: grid; gap: 2px; }
+.schools b { font: 700 17px var(--font-display); }
+.schools .when { font: 500 12.5px var(--font-mono); color: var(--accent); }
+.schools p { color: var(--ink-2); font-size: 15px; }
+/* badge cards */
+.badges { list-style: none; display: grid; gap: 12px; }
+.badge-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease); }
+.badge-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+.badge-card img, .badge-card .ph { width: 76px; height: 76px; object-fit: contain; }
+.badge-card .ph { border-radius: 14px; display: grid; place-items: center; background: var(--panel); color: var(--accent); }
+.cred-group--training .badges { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.cred-group--training .badge-card { grid-template-columns: 1fr; align-content: start; justify-items: center; text-align: center; padding: 20px 16px 14px; }
+.cred-group--training .badge-card img { width: 104px; height: 104px; }
+.badge-text { min-width: 0; }
+.badge-card h4 { font: 600 15.5px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.badge-card .meta { color: var(--mute); font-size: 13.5px; margin-top: 2px; }
 .verify { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; min-height: 32px; }
 .verify:hover { text-decoration: underline; }
-.training { margin-top: 28px; }
-.training .creds { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-.training .cred { grid-template-columns: 56px 1fr; padding: 14px; }
-.training .cred img, .training .cred .ph { width: 56px; height: 56px; border-radius: 12px; }
-@media (max-width: 860px) { .edu { grid-template-columns: 1fr; } }
+.badge-card .verify { margin-top: 6px; font-size: 13.5px; }
+@media (max-width: 860px) {
+  .edu { grid-template-columns: 1fr; }
+  /* single column: schools, then training badges, courses, participation */
+  .edu-col { display: contents; }
+  .cred-group--training { order: 1; } .cred-group--course { order: 2; } .cred-group--participation { order: 3; }
+}
 @media (max-width: 420px) { .cred { grid-template-columns: 64px 1fr; gap: 14px; } .cred img, .cred .ph { width: 64px; height: 64px; } }
 
 /* ─── Contact ─────────────────────────────────────────────── */
