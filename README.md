@@ -104,15 +104,21 @@ All visible text lives in `src/content/`. Every text has an English (`en`) and a
 
 ## Contact form (Formspree)
 
-The form sends real messages through [Formspree](https://formspree.io) (free plan). Until it is configured, the form says it is not active and only offers the direct e-mail link — it never pretends to send.
+The form sends real messages through [Formspree](https://formspree.io) (free plan) to **dorrijenawel@gmail.com**. It is configured with the form ID `xaejvaar` (`src/config/site.ts` → `formspreeId`). If that value is emptied, the form says it is not active and only offers the direct e-mail link — it never pretends to send.
 
-1. Create a free Formspree account with **dorrijenawel@gmail.com** and confirm the e-mail address.
-2. Create a new form; copy its ID — the part after `https://formspree.io/f/`.
-3. Paste it in `src/config/site.ts` → `formspreeId: 'xxxxxxx'`.
-4. In the form settings, restrict allowed domains to `naweldorrije.github.io`.
-5. Commit and push; send a test message from the live site.
+One-time checks in the Formspree dashboard (form `xaejvaar`):
 
-Protection: required fields and e-mail validation, length limits, a hidden honeypot field (`_gotcha`), a minimum fill time, and Formspree's own spam filtering. The form ID is public by design — it is not a secret.
+1. **Account e-mail confirmed** — the account must be verified with dorrijenawel@gmail.com, otherwise submissions are held.
+2. **Target e-mail** = dorrijenawel@gmail.com (*Settings → Email*).
+3. **reCAPTCHA off** for this form (*Settings → Spam*): the form submits with JavaScript (AJAX), which Formspree's built-in reCAPTCHA does not support. Formspree's automatic spam filtering stays active.
+4. *(Optional, if available on your plan)* restrict allowed domains to `naweldorrije.github.io`.
+5. The very first submission triggers a Formspree confirmation e-mail: click the link in it to activate the form, then send a test message from the site.
+
+Each message arrives with the subject `[Portfolio] <subject>` and its **Reply-To** set to the visitor's address, so *Reply* in Gmail answers them directly. The free plan accepts 50 submissions per month.
+
+Behaviour: field validation (required fields, e-mail format, minimum and maximum length), a loading state that blocks double submission, a 15 s network timeout, a success message with field reset, an error message with the direct e-mail as fallback, all in English and French.
+
+Spam protection: a hidden honeypot field (`_gotcha`), a minimum fill time (bots that submit instantly are dropped), length limits, and Formspree's own spam filtering. The form ID is public by design — it is not a secret.
 
 ## Visitor analytics (GoatCounter)
 

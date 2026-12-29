@@ -118,7 +118,7 @@ export const ui = {
   typeCollab: { en: 'Collaboration', fr: 'Collaboration' },
   typeOther: { en: 'Other', fr: 'Autre' },
   formSend: { en: 'Send message', fr: 'Envoyer le message' },
-  formSending: { en: 'Sending…', fr: 'Envoi…' },
+  formSending: { en: 'Sending…', fr: 'Envoi en cours…' },
   formSuccess: {
     en: 'Thank you — your message has been sent. I will reply as soon as possible.',
     fr: 'Merci — votre message a bien été envoyé. Je vous répondrai dès que possible.',

@@ -376,7 +376,9 @@ dialog.sheet[open] { animation: rise .35s var(--ease); }
 .alert--err { background: color-mix(in srgb, var(--err) 10%, transparent); color: var(--err); }
 .alert--info { background: var(--bg-soft); color: var(--ink-2); border: 1px solid var(--line); }
 .alert a { font-weight: 600; }
-.form .note { margin-top: -4px; }
+.form-foot { display: grid; gap: 12px; justify-items: start; }
+.spin { animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
 /* ─── Footer ──────────────────────────────────────────────── */

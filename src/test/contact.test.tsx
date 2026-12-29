@@ -79,6 +79,46 @@ describe('contact form', () => {
     expect(screen.getByLabelText('Full name')).toHaveValue('Ada Recruiter');
   });
 
+  it('shows a loading state while sending and blocks double submission', async () => {
+    const user = userEvent.setup();
+    let resolve!: (r: Response) => void;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise<Response>((r) => (resolve = r)));
+    setup({ formspreeId: 'testform' });
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+    const busy = screen.getByRole('button', { name: /Sending/ });
+    expect(busy).toBeDisabled();
+    expect(screen.getByLabelText('Full name')).toHaveAttribute('readonly');
+    await user.click(busy);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    resolve(new Response('{"ok":true}', { status: 200 }));
+    expect(await screen.findByRole('status')).toHaveTextContent('your message has been sent');
+    const body = JSON.parse(String((fetchSpy.mock.calls[0]![1] as RequestInit).body));
+    expect(body).toMatchObject({ _replyto: 'ada@cloudcorp.example', _gotcha: '', _subject: '[Portfolio] Cloud internship' });
+  });
+
+  it('maps a Formspree email rejection to the email field', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ errors: [{ field: 'email', code: 'TYPE_EMAIL', message: 'should be an email' }] }), { status: 422 }),
+    );
+    setup({ formspreeId: 'testform' });
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: /Send message/ }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('could not be sent');
+    expect(screen.getByLabelText('Professional email')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('shows the French messages when the language is French', async () => {
+    localStorage.setItem('nd-lang', 'fr');
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"ok":true}', { status: 200 }));
+    setup({ formspreeId: 'testform' });
+    await user.click(screen.getByRole('button', { name: /Envoyer le message/ }));
+    expect(screen.getAllByText('Ce champ est obligatoire.').length).toBeGreaterThan(0);
+    localStorage.removeItem('nd-lang');
+  });
+
   it('silently drops bot submissions caught by the honeypot', async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, 'fetch');

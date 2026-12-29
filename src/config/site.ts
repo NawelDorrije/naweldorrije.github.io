@@ -15,10 +15,11 @@ export const site = {
 
   /**
    * Formspree form ID (the part after https://formspree.io/f/).
-   * Leave empty until the form is created: the contact form then says so
-   * and offers the direct email link — it never pretends to send.
+   * Public by design: it only identifies the form, it is not a secret.
+   * Set it to '' to switch the form off: it then says so and offers the
+   * direct email link — it never pretends to send.
    */
-  formspreeId: '',
+  formspreeId: 'xaejvaar',
 
   /**
    * GoatCounter site code (the "xxx" in https://xxx.goatcounter.com).

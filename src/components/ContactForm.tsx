@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Info, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Loader2, Send } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import { site } from '../config/site';
 import type { UIKey } from '../content/ui';
@@ -7,6 +7,11 @@ import { track } from '../lib/analytics';
 import { EMPTY, LIMITS, validate, type Errors, type Values } from '../lib/contact';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+/** Abort a request that hangs (bad network) so the visitor is never stuck on "Sending…". */
+const TIMEOUT_MS = 15000;
+
+type FormspreeError = { field?: string; code?: string };
 
 
 export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }: { formspreeId?: string; minFillMs?: number }) {
@@ -21,6 +26,8 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
   const set = (k: keyof Values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+    // A new message starts: the previous confirmation no longer applies.
+    if (status === 'sent') setStatus('idle');
   };
 
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
@@ -41,10 +48,13 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
     if (!configured) return;
 
     setStatus('sending');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(`https://formspree.io/f/${encodeURIComponent(formspreeId)}`, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           name: values.name.trim(),
           company: values.company.trim(),
@@ -52,19 +62,35 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
           opportunity: values.type,
           subject: values.subject.trim(),
           message: values.message.trim(),
+          // Subject line of the email I receive, and the address "Reply" answers to.
           _subject: `[Portfolio] ${values.subject.trim()}`,
           _replyto: values.email.trim(),
+          // Formspree's own honeypot check (always empty for humans).
+          _gotcha: '',
         }),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        // Formspree explains rejections as { errors: [{ field, code }] }.
+        const data = (await res.json().catch(() => ({}))) as { errors?: FormspreeError[] };
+        if (data.errors?.some((x) => x.field === 'email' || x.code === 'TYPE_EMAIL')) {
+          setErrors({ email: 'errEmail' });
+          document.getElementById('f-email')?.focus();
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
       setStatus('sent');
       setValues(EMPTY);
+      startedAt.current = Date.now();
       track('contact-submit-success');
     } catch {
       setStatus('error');
       track('contact-submit-error');
+    } finally {
+      clearTimeout(timer);
     }
   }
+
+  const sending = status === 'sending';
 
   const field = (k: keyof Values, label: UIKey, input: React.ReactNode, optional = false) => (
     <div className="field">
@@ -81,13 +107,14 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
     name: k,
     value: values[k],
     onChange: set(k),
+    readOnly: sending || undefined,
     'aria-invalid': errors[k] ? true : undefined,
     'aria-describedby': errors[k] ? `e-${k}` : undefined,
     maxLength: LIMITS[k],
   });
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate aria-describedby="form-privacy">
+    <form className="form" onSubmit={onSubmit} noValidate aria-describedby="form-privacy" aria-busy={sending}>
       {!configured && (
         <p className="alert alert--info" role="note">
           <Info size={18} aria-hidden="true" />
@@ -103,7 +130,7 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
         {field(
           'type',
           'formType',
-          <select {...a11y('type')}>
+          <select {...a11y('type')} disabled={sending}>
             <option value="pfe">{t('typePfe')}</option>
             <option value="job">{t('typeJob')}</option>
             <option value="collaboration">{t('typeCollab')}</option>
@@ -131,10 +158,13 @@ export function ContactForm({ formspreeId = site.formspreeId, minFillMs = 2500 }
         )}
       </div>
 
-      <button type="submit" className="btn btn--primary" disabled={status === 'sending' || !configured} style={{ justifySelf: 'start' }}>
-        <Send size={18} aria-hidden="true" /> {status === 'sending' ? t('formSending') : t('formSend')}
-      </button>
-      <p id="form-privacy" className="note">{t('formPrivacy')}</p>
+      <div className="form-foot">
+        <button type="submit" className="btn btn--primary" disabled={sending || !configured}>
+          {sending ? <Loader2 size={18} className="spin" aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}
+          {sending ? t('formSending') : t('formSend')}
+        </button>
+        <p id="form-privacy" className="note">{t('formPrivacy')}</p>
+      </div>
     </form>
   );
 }
