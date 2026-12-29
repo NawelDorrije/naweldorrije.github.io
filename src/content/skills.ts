@@ -42,7 +42,7 @@ export const skillDomains: SkillDomain[] = [
   {
     id: 'dev',
     label: { en: 'Development & Data', fr: 'Développement & Données' },
-    tech: ['java', 'springboot', 'angular', 'typescript', 'react', 'node', 'symfony', 'python', 'mysql', 'sql', 'firebase', 'powerbi'],
+    tech: ['java', 'springboot', 'angular', 'typescript', 'react', 'node', 'express', 'restapi', 'postman', 'calendarific', 'symfony', 'python', 'mysql', 'sql', 'firebase', 'powerbi'],
   },
 ];
 

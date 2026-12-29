@@ -3,7 +3,7 @@
 // for technologies whose logo is not available there.
 
 export type TechIcon = { kind: 'brand'; slug: string } | { kind: 'generic'; name: GenericIcon };
-export type GenericIcon = 'cloud' | 'chart' | 'terminal' | 'shield' | 'network' | 'users' | 'key' | 'route' | 'coffee';
+export type GenericIcon = 'cloud' | 'chart' | 'terminal' | 'shield' | 'network' | 'users' | 'key' | 'route' | 'coffee' | 'braces' | 'calendar';
 
 export type Tech = { id: string; label: string; icon: TechIcon };
 
@@ -38,7 +38,11 @@ export const tech = {
   springboot: { id: 'springboot', label: 'Spring Boot', icon: brand('springboot') },
   angular: { id: 'angular', label: 'Angular', icon: brand('angular') },
   react: { id: 'react', label: 'React', icon: brand('react') },
-  node: { id: 'node', label: 'Node.js · Express', icon: brand('nodedotjs') },
+  node: { id: 'node', label: 'Node.js', icon: brand('nodedotjs') },
+  express: { id: 'express', label: 'Express.js', icon: brand('express') },
+  restapi: { id: 'restapi', label: 'REST API', icon: generic('braces') },
+  postman: { id: 'postman', label: 'Postman', icon: brand('postman') },
+  calendarific: { id: 'calendarific', label: 'Calendarific API', icon: generic('calendar') },
   symfony: { id: 'symfony', label: 'Symfony', icon: brand('symfony') },
   javafx: { id: 'javafx', label: 'JavaFX', icon: generic('coffee') },
   python: { id: 'python', label: 'Python', icon: brand('python') },

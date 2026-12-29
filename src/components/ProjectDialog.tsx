@@ -51,6 +51,13 @@ export function ProjectDialog({ id, onClose }: { id: string | null; onClose: () 
             <p>{pick(p.context)}</p>
           </section>
 
+          {p.goals && (
+            <section>
+              <h3>{t('caseGoals')}</h3>
+              <Ticks items={pick(p.goals)} />
+            </section>
+          )}
+
           <section>
             <h3>{t('caseSolution')}</h3>
             <Ticks items={pick(p.solution)} />

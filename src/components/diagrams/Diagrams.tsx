@@ -137,3 +137,36 @@ export function CreatechDiagram({ lang }: P) {
     </Frame>
   );
 }
+
+export function KomutelDiagram({ lang }: P) {
+  const ui = [tx(lang, 'KPI dashboard', 'Tableau de bord'), tx(lang, 'Employee view', 'Vue par employé'), tx(lang, 'Staff & schedules', 'Personnel, horaires')];
+  const api = [tx(lang, 'Authentication', 'Authentification'), tx(lang, 'File import', 'Import des fichiers'), tx(lang, 'Attendance KPIs', 'Calcul des KPI'), tx(lang, 'Schedules · holidays', 'Horaires · fériés')];
+  return (
+    <Frame label={tx(lang, 'Attendance web application: React interface, Node.js / Express REST API, MySQL, Calendarific API', 'Application de suivi des présences : interface React, API REST Node.js / Express, MySQL, API Calendarific')} h={292}>
+      <Box x={14} y={92} w={104} h={56} title={tx(lang, 'HR admin', 'Admin RH')} sub={tx(lang, 'web browser', 'navigateur')} />
+      <Arrow d="M118 120 H138" acc />
+      {/* Frontend */}
+      <rect x={140} y={22} width={164} height={196} rx={14} className="zone-acc" />
+      <text x={222} y={44} textAnchor="middle" className="t-mono">React</text>
+      {ui.map((s, i) => <Box key={s} x={152} y={60 + i * 50} w={140} h={38} title={s} r={8} />)}
+      <Arrow d="M304 120 H342" acc />
+      <text x={323} y={110} textAnchor="middle" className="t-sm">REST</text>
+      {/* Backend */}
+      <rect x={344} y={22} width={178} height={196} rx={14} className="zone-acc" />
+      <text x={433} y={44} textAnchor="middle" className="t-mono">Node.js · Express</text>
+      {api.map((s, i) => <Box key={s} x={358} y={56 + i * 40} w={150} h={32} title={s} r={8} />)}
+      {/* Services and data */}
+      <Arrow d="M522 47 H552" acc />
+      <Box x={554} y={22} w={120} h={50} title="Calendarific" sub={tx(lang, 'public holidays', 'jours fériés')} acc />
+      <Arrow d="M522 120 H552" />
+      <Box x={554} y={92} w={120} h={56} title="MySQL" sub={tx(lang, 'staff · events', 'données RH')} />
+      <Arrow d="M554 193 H524" />
+      <Box x={554} y={168} w={120} h={50} title={tx(lang, 'Clock exports', 'Exports pointage')} sub={tx(lang, 'raw files', 'fichiers bruts')} />
+      {/* Tooling */}
+      <path d="M433 218 V244" className="ln-dash" />
+      <Box x={358} y={244} w={150} h={34} title={tx(lang, 'Postman · API tests', 'Postman · tests API')} r={8} />
+      <text x={14} y={256} className="t-mono">Git · GitHub → {tx(lang, 'versioning', 'versionnage')}</text>
+      <text x={14} y={276} className="t-mono">Agile · Scrum → {tx(lang, 'iterations', 'itérations')}</text>
+    </Frame>
+  );
+}

@@ -66,6 +66,7 @@ export const ui = {
   noProjects: { en: 'No project in this category yet.', fr: 'Aucun projet dans cette catégorie pour le moment.' },
 
   caseContext: { en: 'Context & goal', fr: 'Contexte et objectif' },
+  caseGoals: { en: 'Objectives', fr: 'Objectifs' },
   caseSolution: { en: 'Solution', fr: 'Solution' },
   caseArchitecture: { en: 'Simplified architecture', fr: 'Architecture simplifiée' },
   caseDiagramSwipe: { en: '↔ Swipe sideways to see the whole diagram.', fr: '↔ Faites glisser horizontalement pour voir tout le schéma.' },

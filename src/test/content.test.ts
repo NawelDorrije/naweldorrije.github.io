@@ -57,12 +57,16 @@ describe('content integrity', () => {
     expect(withDigits).toEqual([]);
   });
 
-  it('keeps the Komutel experience free of company figures', () => {
+  it('keeps the Komutel experience and project free of company figures', () => {
     const k = experience.find((e) => e.id === 'komutel')!;
-    expect(k.context).toBeDefined();
-    const withDigits = strings({ context: k.context, missions: k.missions }).filter((s) => /\d/.test(s));
+    const proj = projects.find((p) => p.id === 'komutel-attendance')!;
+    expect(k.projectId).toBe(proj.id);
+    const { period, start, end, ...rest } = proj;
+    void period; void start; void end;
+    const withDigits = strings({ context: k.context, missions: k.missions, rest }).filter((s) => /\d/.test(s));
     expect(withDigits).toEqual([]);
     expect(k.missions.en).toHaveLength(k.missions.fr.length);
+    expect(proj.repo.status).toBe('private');
   });
 
   it('references only known technologies', () => {
@@ -93,7 +97,7 @@ describe('content integrity', () => {
   });
 
   it('orders projects from most recent to oldest', () => {
-    expect(projects.map((p) => p.id)).toEqual(['jenkins-cicd', 'private-cloud-ha', 'tunisiahub-cloud', 'studar', 'createch-microservices']);
+    expect(projects.map((p) => p.id)).toEqual(['jenkins-cicd', 'private-cloud-ha', 'tunisiahub-cloud', 'komutel-attendance', 'studar', 'createch-microservices']);
     for (const p of projects) {
       expect(p.start).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
       expect(p.end >= p.start).toBe(true);

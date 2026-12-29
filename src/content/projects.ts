@@ -30,9 +30,11 @@ export type Project = {
   end: string;
   summary: L;
   context: L;
+  /** Optional list of project objectives. */
+  goals?: LList;
   solution: LList;
   /** Diagram component key in components/diagrams. */
-  diagram?: 'rif' | 'tunisiahub' | 'jenkins' | 'createch';
+  diagram?: 'rif' | 'tunisiahub' | 'jenkins' | 'createch' | 'komutel';
   stack: TechId[];
   /** Optional split of the stack by source of evidence. */
   evidence?: { arch: TechId[]; cv: TechId[]; repo: TechId[] };
@@ -247,6 +249,94 @@ const projectList: Project[] = [
       fr: ['Conteneurisation', 'Conception de pipelines', 'Automatisation du déploiement', 'Health checks'],
     },
     repo: { status: 'public', url: 'https://github.com/NawelDorrije/DevOps-AppGestionDesProjets', slug: 'DevOps-AppGestionDesProjets' },
+  },
+
+  {
+    id: 'komutel-attendance',
+    featured: false,
+    categories: ['fullstack'],
+    title: { en: 'Employee Attendance & HR Management Dashboard', fr: 'Tableau de bord de suivi des présences et de gestion RH' },
+    subtitle: { en: 'Full-stack internship — Komutel Tunisia', fr: 'Stage full stack — Komutel Tunisie' },
+    period: { en: 'Jul – Aug 2025', fr: 'Juil. – août 2025' },
+    start: '2025-07',
+    end: '2025-08',
+    summary: {
+      en: 'A web application that turns raw time-clock exports into a clear attendance dashboard for the HR team — React, Node.js / Express and MySQL.',
+      fr: 'Une application web qui transforme les exports bruts d’une pointeuse en un tableau de bord de présence clair pour le service RH — React, Node.js / Express et MySQL.',
+    },
+    context: {
+      en: 'Staff entries and exits were recorded by a biometric time clock, but the data was only available as raw export files. With no dashboard, HR compiled attendance rates, hours worked, absences and late arrivals by hand — slow and error-prone — and could not configure specific periods such as summer hours or Ramadan.',
+      fr: 'Les entrées et sorties du personnel étaient enregistrées par une pointeuse biométrique, mais les données n’étaient disponibles que sous forme de fichiers bruts. Sans tableau de bord, le service RH calculait à la main taux de présence, heures travaillées, absences et retards — un travail long et sujet aux erreurs — sans pouvoir paramétrer des périodes spécifiques comme l’horaire d’été ou le ramadan.',
+    },
+    goals: {
+      en: [
+        'Automate the processing of the time-clock export files.',
+        'Give HR a secure, easy-to-use web application.',
+        'Show the key indicators in one dashboard, for all staff and per employee.',
+        'Support flexible periods: daily, weekly, seasonal, Ramadan or custom.',
+        'Cut manual processing time and calculation errors.',
+      ],
+      fr: [
+        'Automatiser le traitement des fichiers exportés par la pointeuse.',
+        'Offrir au service RH une application web sécurisée et simple à utiliser.',
+        'Réunir les indicateurs clés dans un tableau de bord, global et par employé.',
+        'Gérer des périodes flexibles : quotidienne, hebdomadaire, saisonnière, ramadan ou personnalisée.',
+        'Réduire le temps de traitement manuel et les erreurs de calcul.',
+      ],
+    },
+    solution: {
+      en: [
+        'Administrator authentication: sign-in, sign-up, password change and reset.',
+        'Import of the staff file and of entry / exit event files, with additions, updates and deletions synchronised in MySQL.',
+        'Global dashboard: attendance rate, absences, late arrivals, statistics by department and trend charts by day, week, month or year.',
+        'Individual view, searchable by name or employee ID: days worked, absences, late arrivals, leave, total hours and attendance trend.',
+        'Staff management, kept in sync with the dashboard data.',
+        'Configurable work schedules (standard, summer, Ramadan) that drive the hours, late-arrival and absence calculations.',
+        'Calendarific API integration: Tunisian public holidays are shown and excluded from attendance calculations.',
+      ],
+      fr: [
+        'Authentification des administrateurs : connexion, inscription, changement et réinitialisation du mot de passe.',
+        'Import du fichier du personnel et des fichiers d’événements d’entrée / sortie, avec ajouts, mises à jour et suppressions synchronisés dans MySQL.',
+        'Tableau de bord global : taux de présence, absences, retards, statistiques par service et graphiques d’évolution par jour, semaine, mois ou année.',
+        'Vue individuelle, par recherche du nom ou du matricule : jours travaillés, absences, retards, congés, heures totales et évolution de la présence.',
+        'Gestion du personnel, synchronisée avec les données du tableau de bord.',
+        'Paramétrage des horaires (standard, été, ramadan) qui pilote le calcul des heures, des retards et des absences.',
+        'Intégration de l’API Calendarific : les jours fériés tunisiens sont affichés et exclus du calcul des présences.',
+      ],
+    },
+    diagram: 'komutel',
+    stack: ['react', 'node', 'express', 'restapi', 'mysql', 'postman', 'calendarific', 'git', 'github', 'scrum'],
+    contributions: {
+      en: [
+        'Gathered and prioritised the requirements with the HR team.',
+        'Modelled the system in UML — use-case and class diagrams (StarUML).',
+        'Developed the REST API with Node.js and Express, the MySQL data layer and the React interface.',
+        'Tested the API endpoints with Postman and versioned the code with Git on GitHub.',
+        'Delivered in short Agile iterations, sharing progress notes and prototype demos to collect feedback.',
+      ],
+      fr: [
+        'Recueilli et priorisé les besoins avec le service RH.',
+        'Modélisé le système en UML — diagrammes de cas d’utilisation et de classes (StarUML).',
+        'Développé l’API REST avec Node.js et Express, la couche de données MySQL et l’interface React.',
+        'Testé les endpoints avec Postman et versionné le code avec Git sur GitHub.',
+        'Livré par courtes itérations Agile, avec notes d’avancement et démonstrations du prototype pour recueillir les retours.',
+      ],
+    },
+    outcomes: {
+      en: [
+        'HR attendance data centralised in one tool instead of raw files.',
+        'Indicators calculated automatically, taking schedules and public holidays into account.',
+      ],
+      fr: [
+        'Données de présence RH centralisées dans un seul outil au lieu de fichiers bruts.',
+        'Indicateurs calculés automatiquement, en tenant compte des horaires et des jours fériés.',
+      ],
+    },
+    skills: {
+      en: ['Full-stack web development', 'REST API design', 'Data import & processing', 'Third-party API integration', 'UML modelling', 'Agile delivery'],
+      fr: ['Développement web full stack', 'Conception d’API REST', 'Import et traitement de données', 'Intégration d’API tierces', 'Modélisation UML', 'Livraison Agile'],
+    },
+    repo: { status: 'private' },
   },
 
   {
