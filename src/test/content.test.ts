@@ -8,6 +8,7 @@ import { about, facts, heroTech } from '../content/profile';
 import { tech, type TechId } from '../content/tech';
 import { ui } from '../content/ui';
 import { usageOf } from '../lib/usage';
+import { site } from '../config/site';
 
 const allContent = { projects, experience, education, certifications, hedera, training, skillDomains, techNotes, about, facts, ui };
 
@@ -125,5 +126,17 @@ describe('content integrity', () => {
   it('does not link repositories that are not safe to share', () => {
     const hidden = ['tunisiahub-cloud', 'studar', 'private-cloud-ha'];
     for (const id of hidden) expect(projects.find((p) => p.id === id)?.repo.status).not.toBe('public');
+  });
+
+  it('privacy notice matches the analytics actually configured', () => {
+    const { en, fr } = ui.privacyBody;
+    if (site.goatcounterCode) {
+      expect(en).toContain('GoatCounter');
+      expect(fr).toContain('GoatCounter');
+    } else {
+      expect(en).not.toContain('GoatCounter');
+      expect(fr).not.toContain('GoatCounter');
+    }
+    for (const text of [en, fr]) expect(text).toMatch(/cookie/i);
   });
 });
