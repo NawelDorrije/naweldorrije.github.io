@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { useI18n } from '../i18n/useI18n';
 import { site } from '../config/site';
@@ -16,6 +16,16 @@ export function Hero() {
   const { t } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const [live, setLive] = useState(false);
+
+  // Start the ambient animations only after the page has loaded.
+  useEffect(() => {
+    let timer = 0;
+    const start = () => { timer = window.setTimeout(() => setLive(true), 1200); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener('load', start); };
+  }, []);
 
   // Draw thin connections from each technology node to the edge of the portrait panel.
   useEffect(() => {
@@ -46,7 +56,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" className="hero" aria-labelledby="hero-title">
+    <section id="home" className={live ? 'hero is-live' : 'hero'} aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-text">
           <span className="status rise">

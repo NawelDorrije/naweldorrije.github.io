@@ -25,7 +25,7 @@ ul, ol { margin: 0; padding: 0; }
 .skip:focus { top: 12px; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-.section { padding-block: clamp(64px, 9vw, 112px); }
+.section { padding-block: clamp(64px, 9vw, 112px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .section--soft { background: var(--bg-soft); }
 .section-head { display: grid; gap: 12px; margin-bottom: clamp(32px, 5vw, 52px); max-width: 720px; }
 .section-head h2 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; }
@@ -129,15 +129,17 @@ ul, ol { margin: 0; padding: 0; }
 .panel img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; }
 .links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
 .links .wire { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
-.links .pulse { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 10 140; animation: flow 4.8s linear infinite; }
+.links .pulse { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 10 140; visibility: hidden; }
+/* Ambient motion starts once the page is loaded and idle (keeps the main thread free during load). */
+.hero.is-live .links .pulse { visibility: visible; animation: flow 4.8s linear infinite; }
 .links .port { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
 @keyframes flow { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
 .node {
   position: absolute; z-index: 3; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-  animation: bob 7s var(--ease) infinite alternate;
 }
+.hero.is-live .node { animation: bob 7s var(--ease) infinite alternate; }
 .node:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .node svg { width: 28px; height: 28px; }
 .node b { position: absolute; top: calc(100% + 6px); font: 500 12px var(--font-mono); color: var(--mute); white-space: nowrap; }
